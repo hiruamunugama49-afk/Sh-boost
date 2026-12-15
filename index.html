@@ -6,9 +6,9 @@
     <title>SH Sindu - Music for You | Live YouTube Growth & Rewards</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Font Awesome & Google Fonts -->
+    <!-- Font Awesome & Google Fonts (Inter + Noto Sans Sinhala) -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Sinhala:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Sinhala:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
     <script>
         tailwind.config = {
@@ -19,17 +19,18 @@
                         sans: ['Inter', 'Noto Sans Sinhala', 'sans-serif'],
                     },
                     colors: {
-                        neon: '#39ff14',
-                        neonMint: '#00ff66',
+                        neon: '#39FF14',
+                        neonMid: '#22c55e',
                         shYellow: '#ffe600',
-                        pitch: '#08080a',
-                        cardDark: '#101214',
-                        cardBorder: '#1f2922'
+                        pitch: '#050805',
+                        surface: '#0b110b',
+                        surfaceLight: '#111a11',
+                        lineGreen: '#1c331c'
                     },
                     boxShadow: {
                         'neon': '0 0 18px rgba(57, 255, 20, 0.35)',
-                        'neon-strong': '0 0 30px rgba(0, 255, 102, 0.6)',
-                        'yellow-glow': '0 0 16px rgba(255, 230, 0, 0.45)',
+                        'neon-lg': '0 0 28px rgba(34, 197, 94, 0.5)',
+                        'yellow-glow': '0 0 15px rgba(255, 230, 0, 0.4)'
                     }
                 }
             }
@@ -38,7 +39,7 @@
 
     <style>
         body {
-            background-color: #08080a;
+            background-color: #050805;
             color: #f3f4f6;
             font-family: 'Inter', 'Noto Sans Sinhala', sans-serif;
             overflow-x: hidden;
@@ -46,112 +47,97 @@
 
         /* Custom Neon Scrollbar */
         ::-webkit-scrollbar { width: 7px; height: 7px; }
-        ::-webkit-scrollbar-track { background: #08080a; }
-        ::-webkit-scrollbar-thumb { background: #1c3322; border-radius: 9999px; }
-        ::-webkit-scrollbar-thumb:hover { background: #39ff14; }
+        ::-webkit-scrollbar-track { background: #050805; }
+        ::-webkit-scrollbar-thumb { background: #1c331c; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #39FF14; }
 
-        /* Equalizer Animation */
-        .eq-bar {
-            width: 4px;
-            background: linear-gradient(to top, #39ff14, #ffe600);
-            border-radius: 9999px;
-            animation: eqPulse 0.9s ease-in-out infinite;
-        }
-        .eq-bar:nth-child(2) { animation-delay: 0.2s; }
-        .eq-bar:nth-child(3) { animation-delay: 0.4s; }
-        .eq-bar:nth-child(4) { animation-delay: 0.15s; }
-        .eq-bar:nth-child(5) { animation-delay: 0.35s; }
-
-        @keyframes eqPulse {
-            0%, 100% { height: 6px; opacity: 0.6; }
-            50% { height: 22px; opacity: 1; box-shadow: 0 0 8px #39ff14; }
-        }
-
-        .glass-card {
-            background: rgba(16, 18, 20, 0.92);
+        .glass-panel {
+            background: rgba(11, 17, 11, 0.94);
             backdrop-filter: blur(14px);
-            border: 1px solid rgba(57, 255, 20, 0.16);
+            border: 1px solid rgba(57, 255, 20, 0.18);
         }
 
-        .priority-glow-card {
-            background: linear-gradient(145deg, rgba(16, 28, 19, 0.98) 0%, rgba(10, 11, 13, 0.98) 100%);
-            border: 2px solid #39ff14;
-            box-shadow: 0 0 24px rgba(57, 255, 20, 0.22);
+        .priority-card {
+            background: linear-gradient(155deg, rgba(20, 42, 20, 0.98) 0%, rgba(5, 8, 5, 0.98) 100%);
+            border: 2px solid #39FF14;
+            box-shadow: 0 0 24px rgba(57, 255, 20, 0.24);
         }
 
-        .text-neon-glow {
+        .neon-text {
             text-shadow: 0 0 12px rgba(57, 255, 20, 0.55);
         }
 
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .eq-bar {
+            width: 4px;
+            border-radius: 9999px;
+            background: linear-gradient(to top, #22c55e, #39FF14, #ffe600);
+            animation: eqBounce 0.9s ease-in-out infinite;
+        }
+        .eq-bar:nth-child(2) { animation-delay: 0.18s; }
+        .eq-bar:nth-child(3) { animation-delay: 0.36s; }
+        .eq-bar:nth-child(4) { animation-delay: 0.12s; }
+        .eq-bar:nth-child(5) { animation-delay: 0.3s; }
+
+        @keyframes eqBounce {
+            0%, 100% { height: 6px; opacity: 0.65; }
+            50% { height: 22px; opacity: 1; box-shadow: 0 0 8px #39FF14; }
+        }
     </style>
 </head>
-<body class="min-h-screen flex flex-col pb-20 md:pb-6 selection:bg-neon selection:text-black">
+<body class="min-h-screen flex flex-col pb-24 md:pb-8 selection:bg-neon selection:text-black">
 
-    <!-- ==================== MANDATORY TOP NOTICE BANNER ==================== -->
-    <div class="bg-gradient-to-r from-[#0c2410] via-[#133818] to-[#0c2410] border-b border-neon/40 px-3 py-2.5 text-center relative z-40">
-        <p class="text-xs sm:text-sm font-bold text-shYellow tracking-wide flex items-center justify-center gap-2 flex-wrap">
-            <span class="inline-block w-2.5 h-2.5 rounded-full bg-neon animate-ping"></span>
-            <span>⚠️ විශේෂ දැනුම්දීමයි: කොයින්ස් ලබා ගැනීමට කරුණාකර මෙම වීඩියෝව හැකි ඉක්මනින් අවසන් වන තුරු නරඹන්න (අතරමගදී නතර කළහොත් කොයින්ස් නොලැබේ)</span>
+    <!-- ==================== GLOBAL MANDATORY NOTICE BANNER ==================== -->
+    <div class="bg-gradient-to-r from-[#091f09] via-[#123812] to-[#091f09] border-b border-neon/40 px-3 py-2.5 text-center z-40">
+        <p class="text-xs sm:text-sm font-bold text-shYellow flex items-center justify-center gap-2 flex-wrap">
+            <span class="w-2.5 h-2.5 rounded-full bg-neon animate-ping shrink-0"></span>
+            <span>කොයින්ස් ලබා ගැනීමට කරුණාකර මෙම වීඩියෝව හැකි ඉක්මනින් අවසන් වන තුරු නරඹන්න (අතරමගදී නතර කළහොත් කොයින්ස් නොලැබේ)</span>
         </p>
     </div>
 
-    <!-- ==================== DEMO MODE / FIREBASE SETUP ALERT (VISIBLE UNTIL LIVE KEYS ARE ADDED) ==================== -->
-    <div id="demoModeBanner" class="hidden bg-yellow-950/90 border-b border-shYellow/50 px-4 py-2 text-center">
-        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-center gap-2 text-xs text-yellow-200">
-            <span><i class="fa-solid fa-flask text-shYellow mr-1"></i> <strong>Preview / Demo Mode:</strong> සජීවී පරිශීලකයින් (Real Users) සඳහා ඔබේ Firebase Keys ඇතුළත් කරන්න.</span>
-            <button onclick="openSetupGuideModal()" class="bg-shYellow text-black font-black px-3 py-1 rounded-lg hover:bg-yellow-300 transition shrink-0">
-                <i class="fa-solid fa-wrench mr-1"></i> Firebase Setup Guide
-            </button>
-        </div>
-    </div>
-
-    <!-- ==================== MAIN STICKY HEADER ==================== -->
-    <header class="sticky top-0 z-30 glass-card border-b border-neon/20">
+    <!-- ==================== STICKY HEADER ==================== -->
+    <header class="sticky top-0 z-30 glass-panel border-b border-neon/20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
-            <!-- SH Sindu Custom Emblem & Brand -->
+            <!-- SH Sindu Logo & Brand Identity -->
             <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('earn')">
                 <div class="relative w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-black border-2 border-neon shadow-neon flex items-center justify-center overflow-hidden shrink-0">
-                    <!-- Custom SVG Neon Cat DJ Emblem matching SH Sindu Logo -->
+                    <!-- Custom SVG Emblem matching SH Sindu Cat + Headphones + Mic + Vinyl Logo -->
                     <svg viewBox="0 0 100 100" class="w-full h-full">
                         <defs>
-                            <radialGradient id="shBgGrad" cx="50%" cy="50%" r="50%">
-                                <stop offset="0%" stop-color="#1f5916"/>
-                                <stop offset="100%" stop-color="#08080a"/>
+                            <radialGradient id="shLogoBg" cx="50%" cy="45%" r="55%">
+                                <stop offset="0%" stop-color="#1b4d1b"/>
+                                <stop offset="100%" stop-color="#050805"/>
                             </radialGradient>
                         </defs>
-                        <circle cx="50" cy="50" r="48" fill="url(#shBgGrad)"/>
+                        <circle cx="50" cy="50" r="48" fill="url(#shLogoBg)"/>
+                        <!-- Vinyl Disc Accent Bottom Right -->
+                        <circle cx="76" cy="74" r="15" fill="#111111" stroke="#39FF14" stroke-width="1.5"/>
+                        <circle cx="76" cy="74" r="5" fill="#ef4444"/>
                         <!-- Neon Headphones -->
-                        <path d="M21 52 C21 24, 79 24, 79 52" fill="none" stroke="#39ff14" stroke-width="5" stroke-linecap="round"/>
-                        <rect x="14" y="44" width="10" height="20" rx="5" fill="#08080a" stroke="#39ff14" stroke-width="2.5"/>
-                        <rect x="76" y="44" width="10" height="20" rx="5" fill="#08080a" stroke="#39ff14" stroke-width="2.5"/>
+                        <path d="M22 50 C22 22, 78 22, 78 50" fill="none" stroke="#39FF14" stroke-width="5" stroke-linecap="round"/>
+                        <rect x="14" y="42" width="10" height="20" rx="5" fill="#050805" stroke="#39FF14" stroke-width="2.5"/>
+                        <rect x="76" y="42" width="10" height="20" rx="5" fill="#050805" stroke="#39FF14" stroke-width="2.5"/>
                         <!-- Cat Ears & Face -->
-                        <polygon points="30,36 25,17 42,29" fill="#d97706" stroke="#39ff14" stroke-width="1.5"/>
-                        <polygon points="70,36 75,17 58,29" fill="#d97706" stroke="#39ff14" stroke-width="1.5"/>
-                        <circle cx="50" cy="48" r="21" fill="#f59e0b"/>
-                        <path d="M35 52 Q50 68 65 52 Q65 66 50 68 Q35 66 35 52 Z" fill="#ffffff"/>
-                        <!-- Neon Sunglasses -->
-                        <rect x="32" y="41" width="16" height="10" rx="2" fill="#08080a" stroke="#39ff14" stroke-width="1.5"/>
-                        <rect x="52" y="41" width="16" height="10" rx="2" fill="#08080a" stroke="#39ff14" stroke-width="1.5"/>
-                        <line x1="48" y1="45" x2="52" y2="45" stroke="#39ff14" stroke-width="2"/>
-                        <!-- Equalizer inside Glasses -->
-                        <line x1="36" y1="49" x2="36" y2="44" stroke="#39ff14" stroke-width="2"/>
-                        <line x1="40" y1="49" x2="40" y2="43" stroke="#39ff14" stroke-width="2"/>
-                        <line x1="44" y1="49" x2="44" y2="45" stroke="#39ff14" stroke-width="2"/>
-                        <line x1="56" y1="49" x2="56" y2="45" stroke="#39ff14" stroke-width="2"/>
-                        <line x1="60" y1="49" x2="60" y2="43" stroke="#39ff14" stroke-width="2"/>
-                        <line x1="64" y1="49" x2="64" y2="44" stroke="#39ff14" stroke-width="2"/>
-                        <!-- SH SINDU Banner -->
-                        <rect x="13" y="68" width="74" height="19" rx="6" fill="#08080a" stroke="#ffe600" stroke-width="1.5"/>
-                        <text x="50" y="81" font-family="Inter, sans-serif" font-weight="900" font-size="11" fill="#39ff14" text-anchor="middle">SH SINDU</text>
+                        <polygon points="31,35 25,16 42,28" fill="#d97706" stroke="#39FF14" stroke-width="1.5"/>
+                        <polygon points="69,35 75,16 58,28" fill="#d97706" stroke="#39FF14" stroke-width="1.5"/>
+                        <circle cx="50" cy="47" r="20" fill="#f59e0b"/>
+                        <path d="M36 51 Q50 66 64 51 Q64 64 50 66 Q36 64 36 51 Z" fill="#ffffff"/>
+                        <!-- Neon Equalizer Sunglasses -->
+                        <rect x="33" y="40" width="15" height="9" rx="2" fill="#050805" stroke="#39FF14" stroke-width="1.5"/>
+                        <rect x="52" y="40" width="15" height="9" rx="2" fill="#050805" stroke="#39FF14" stroke-width="1.5"/>
+                        <line x1="48" y1="44" x2="52" y2="44" stroke="#39FF14" stroke-width="2"/>
+                        <!-- Microphone on Left -->
+                        <rect x="23" y="54" width="9" height="13" rx="4.5" fill="#9ca3af" stroke="#111827" stroke-width="1.5"/>
+                        <line x1="27.5" y1="67" x2="27.5" y2="75" stroke="#39FF14" stroke-width="2"/>
+                        <!-- SH SINDU Badge -->
+                        <rect x="12" y="68" width="76" height="19" rx="6" fill="#050805" stroke="#ffe600" stroke-width="1.5"/>
+                        <text x="50" y="81" font-family="Inter, sans-serif" font-weight="900" font-size="11" fill="#39FF14" text-anchor="middle">SH SINDU</text>
                     </svg>
                 </div>
 
                 <div>
                     <div class="flex items-center gap-2">
                         <h1 class="text-xl sm:text-2xl font-black tracking-tight text-white">
-                            SH <span class="text-neon text-neon-glow">Sindu</span>
+                            SH <span class="text-neon neon-text">Sindu</span>
                         </h1>
                         <div class="hidden sm:flex items-end gap-1 h-5 pb-0.5">
                             <span class="eq-bar"></span>
@@ -161,37 +147,36 @@
                             <span class="eq-bar"></span>
                         </div>
                     </div>
-                    <p class="text-[11px] sm:text-xs text-shYellow font-semibold">Music for You • Real YouTube Growth</p>
+                    <p class="text-[11px] sm:text-xs text-shYellow font-semibold">Music for You • Organic YouTube Growth</p>
                 </div>
             </div>
 
-            <!-- Right Controls: Live Coins + Auth -->
+            <!-- Right Controls: Live Coins + Google Sign-In / Profile -->
             <div class="flex items-center gap-2 sm:gap-3">
-                <!-- Live Coin Balance Pill -->
                 <div id="headerCoinBox" class="hidden items-center gap-2 bg-black border border-shYellow/60 px-3.5 py-2 rounded-2xl shadow-yellow-glow">
-                    <i class="fa-solid fa-coins text-shYellow text-base sm:text-lg animate-bounce"></i>
+                    <i class="fa-solid fa-coins text-shYellow text-base sm:text-lg"></i>
                     <div>
-                        <div class="text-[9px] text-gray-400 uppercase font-extrabold leading-none">Your Coins</div>
+                        <div class="text-[9px] text-gray-400 uppercase font-extrabold leading-none">Coins Balance</div>
                         <div id="headerCoinValue" class="text-sm sm:text-base font-black text-neon leading-tight">0</div>
                     </div>
                 </div>
 
-                <!-- Google Sign-In Button (Logged Out) -->
+                <!-- Direct Google Sign-In Button -->
                 <div id="loggedOutControls">
-                    <button onclick="signInWithGoogle()" class="bg-neon hover:bg-neonMint text-black font-black text-xs sm:text-sm px-4 py-2.5 rounded-2xl shadow-neon transition transform active:scale-95 flex items-center gap-2">
+                    <button onclick="signInWithGoogle()" class="bg-neon hover:bg-neonMid text-black font-black text-xs sm:text-sm px-4 py-2.5 rounded-2xl shadow-neon transition transform active:scale-95 flex items-center gap-2">
                         <i class="fa-brands fa-google text-base"></i>
                         <span>Google Login</span>
                     </button>
                 </div>
 
-                <!-- Profile Pill (Logged In) -->
-                <div id="loggedInControls" class="hidden items-center gap-2 bg-cardDark border border-cardBorder px-3 py-1.5 rounded-2xl">
-                    <img id="userAvatarImg" src="https://placehold.co/40x40/101214/39ff14?text=SH" alt="User" class="w-8 h-8 rounded-full border border-neon object-cover">
+                <!-- Logged In Profile -->
+                <div id="loggedInControls" class="hidden items-center gap-2 bg-surface border border-lineGreen px-3 py-1.5 rounded-2xl">
+                    <img id="userAvatarImg" src="https://placehold.co/40x40/0b110b/39FF14?text=SH" alt="Avatar" class="w-8 h-8 rounded-full border border-neon object-cover">
                     <div class="hidden md:block text-left">
                         <div id="userNameText" class="text-xs font-bold text-white truncate max-w-[130px]">User</div>
-                        <div id="userBadgeText" class="text-[10px] font-extrabold text-neon">MEMBER</div>
+                        <div id="userRoleBadge" class="text-[10px] font-extrabold text-neon">MEMBER</div>
                     </div>
-                    <button onclick="handleSignOut()" title="Logout" class="p-2 text-gray-400 hover:text-red-400 rounded-xl hover:bg-white/5 transition">
+                    <button onclick="handleSignOut()" title="Sign Out" class="p-2 text-gray-400 hover:text-red-400 rounded-xl hover:bg-white/5 transition">
                         <i class="fa-solid fa-right-from-bracket"></i>
                     </button>
                 </div>
@@ -199,47 +184,48 @@
         </div>
     </header>
 
-    <!-- ==================== DESKTOP / TABLET TOP NAVIGATION ==================== -->
-    <nav class="hidden md:block bg-[#0b0d0f] border-b border-cardBorder sticky top-20 z-20">
+    <!-- ==================== DESKTOP NAVIGATION BAR ==================== -->
+    <nav class="hidden md:block bg-[#070b07] border-b border-lineGreen sticky top-20 z-20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between py-3">
             <div class="flex items-center gap-2">
                 <button onclick="switchTab('earn')" data-tab="earn" class="nav-btn bg-neon text-black font-extrabold px-4 py-2.5 rounded-xl text-sm flex items-center gap-2 shadow-neon transition">
                     <i class="fa-brands fa-youtube text-red-600 text-base"></i>
-                    <span>වීඩියෝ නරඹන්න (Earn Coins)</span>
+                    <span>වීඩියෝ නරඹන්න (Earn)</span>
                 </button>
-                <button onclick="switchTab('boost')" data-tab="boost" class="nav-btn bg-cardDark text-gray-300 hover:text-white border border-cardBorder font-bold px-4 py-2.5 rounded-xl text-sm flex items-center gap-2 transition">
+                <button onclick="switchTab('boost')" data-tab="boost" class="nav-btn bg-surface text-gray-300 hover:text-white border border-lineGreen font-bold px-4 py-2.5 rounded-xl text-sm flex items-center gap-2 transition">
                     <i class="fa-solid fa-rocket text-neon"></i>
                     <span>වීඩියෝ Boost කරන්න</span>
                 </button>
-                <button onclick="switchTab('referral')" data-tab="referral" class="nav-btn bg-cardDark text-gray-300 hover:text-white border border-cardBorder font-bold px-4 py-2.5 rounded-xl text-sm flex items-center gap-2 transition">
+                <button onclick="switchTab('referral')" data-tab="referral" class="nav-btn bg-surface text-gray-300 hover:text-white border border-lineGreen font-bold px-4 py-2.5 rounded-xl text-sm flex items-center gap-2 transition">
                     <i class="fa-solid fa-gift text-shYellow"></i>
-                    <span>Refer & Earn (+100 Coins)</span>
+                    <span>Referral (+100 Coins)</span>
                 </button>
-                <button onclick="switchTab('leaderboard')" data-tab="leaderboard" class="nav-btn bg-cardDark text-gray-300 hover:text-white border border-cardBorder font-bold px-4 py-2.5 rounded-xl text-sm flex items-center gap-2 transition">
+                <button onclick="switchTab('leaderboard')" data-tab="leaderboard" class="nav-btn bg-surface text-gray-300 hover:text-white border border-lineGreen font-bold px-4 py-2.5 rounded-xl text-sm flex items-center gap-2 transition">
                     <i class="fa-solid fa-trophy text-shYellow"></i>
-                    <span>Leaderboard</span>
+                    <span>Top Earners</span>
                 </button>
-                <!-- Exclusive Master Admin Tab (Strictly supunsamarakoon78@gmail.com ONLY) -->
+                <!-- Exclusively for supunsamarakoon78@gmail.com -->
                 <button onclick="switchTab('admin')" id="desktopAdminTab" data-tab="admin" class="hidden nav-btn bg-red-950/70 text-shYellow border-2 border-neon font-black px-4 py-2.5 rounded-xl text-sm items-center gap-2 shadow-neon transition">
                     <i class="fa-solid fa-crown text-shYellow"></i>
                     <span>MASTER ADMIN PANEL</span>
                 </button>
             </div>
 
-            <button onclick="openSetupGuideModal()" class="text-xs text-gray-400 hover:text-neon font-semibold flex items-center gap-1.5 transition">
-                <i class="fa-solid fa-circle-info"></i>
-                <span>Setup & Rules</span>
-            </button>
+            <div class="text-xs text-gray-400 font-semibold">
+                <span class="text-neon font-bold">25 Coins</span> / Min • <span class="text-shYellow font-bold">50 / 30 Coins</span> Engagement
+            </div>
         </div>
     </nav>
 
-    <!-- ==================== FRAUD FLAG WARNING BANNER ==================== -->
-    <div id="fraudFlagBanner" class="hidden max-w-7xl mx-auto px-4 mt-4 w-full">
+    <!-- ==================== BOOST FRAUD BLOCK BANNER ==================== -->
+    <div id="boostBlockedBanner" class="hidden max-w-7xl mx-auto px-4 mt-4 w-full">
         <div class="bg-red-950/95 border-2 border-red-500 rounded-2xl p-4 flex items-start gap-3 text-red-100 shadow-xl">
-            <i class="fa-solid fa-shield-halved text-2xl text-red-500 mt-0.5 shrink-0"></i>
+            <i class="fa-solid fa-shield-halved text-2xl text-red-400 mt-0.5 shrink-0"></i>
             <div>
-                <h3 class="font-black text-red-400 text-sm sm:text-base">⚠️ ආරක්ෂක අවහිර කිරීමයි (Anti-Cheat Fraud Flag)</h3>
-                <p class="text-xs sm:text-sm mt-1">වංචාවෙන් ලබා ගත් කොයින්ස් වලින් වීඩියෝ Boost කිරීම අවහිර කර ඇත. කරුණාකර නීත්‍යානුකූලව වීඩියෝ නරඹන්න.</p>
+                <h3 class="font-black text-red-300 text-sm sm:text-base">⚠️ Boost / Submit අවහිර කර ඇත (Boost Blocked — Anti-Cheat Flag)</h3>
+                <p class="text-xs sm:text-sm mt-1">
+                    කාලය සම්පූර්ණ නොකර Claim කිරීමට උත්සාහ කිරීම හෝ වංචනික ක්‍රියා හේතුවෙන් ඔබගේ ගිණුමෙන් වීඩියෝ Boost කිරීම අවහිර කර ඇත (<code>boostBlocked: true</code>).
+                </p>
             </div>
         </div>
     </div>
@@ -247,83 +233,76 @@
     <!-- ==================== MAIN CONTENT AREA ==================== -->
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
 
-        <!-- ==================== TAB 1: EARN COINS (VIDEO FEED) ==================== -->
+        <!-- ==================== TAB 1: EARN COINS (EXTERNAL YOUTUBE FEED) ==================== -->
         <section id="view-earn" class="space-y-8">
-            <!-- Earning Rates Summary Bar -->
+            <!-- Earning Rates Cards -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div class="glass-card rounded-2xl p-4 flex items-center gap-3.5">
+                <div class="glass-panel rounded-2xl p-4 flex items-center gap-3.5">
                     <div class="w-11 h-11 rounded-xl bg-neon/15 border border-neon/40 flex items-center justify-center text-neon text-xl shrink-0">
                         <i class="fa-solid fa-stopwatch"></i>
                     </div>
                     <div>
                         <div class="text-[11px] text-gray-400 font-bold uppercase">Watch Rate</div>
                         <div class="text-base font-black text-white">විනාඩියකට <span class="text-neon">25 Coins</span></div>
-                        <div class="text-[11px] text-gray-400">පළමු විනාඩි 10 අනිවාර්යයි</div>
+                        <div class="text-[11px] text-gray-400">&gt;10m: පළමු 10m | &le;10m: අවසන් වන තුරු</div>
                     </div>
                 </div>
 
-                <div class="glass-card rounded-2xl p-4 flex items-center gap-3.5">
+                <div class="glass-panel rounded-2xl p-4 flex items-center gap-3.5">
                     <div class="w-11 h-11 rounded-xl bg-shYellow/15 border border-shYellow/40 flex items-center justify-center text-shYellow text-xl shrink-0">
                         <i class="fa-solid fa-bell"></i>
                     </div>
                     <div>
                         <div class="text-[11px] text-gray-400 font-bold uppercase">Sub + Like + Comment</div>
                         <div class="text-base font-black text-white">තුනම කළොත් <span class="text-shYellow">50 Coins</span></div>
-                        <div class="text-[11px] text-gray-400">YouTube හරහා පමණි</div>
-                    </div>
-                </div>
-
-                <div class="glass-card rounded-2xl p-4 flex items-center gap-3.5">
-                    <div class="w-11 h-11 rounded-xl bg-neonMint/15 border border-neonMint/40 flex items-center justify-center text-neonMint text-xl shrink-0">
-                        <i class="fa-solid fa-thumbs-up"></i>
-                    </div>
-                    <div>
-                        <div class="text-[11px] text-gray-400 font-bold uppercase">Like + Comment පමණක්</div>
-                        <div class="text-base font-black text-white">දෙකම කළොත් <span class="text-neonMint">30 Coins</span></div>
                         <div class="text-[11px] text-gray-400">එක් වීඩියෝවකට එක් වරයි</div>
                     </div>
                 </div>
 
-                <div class="glass-card rounded-2xl p-4 flex items-center gap-3.5">
-                    <div class="w-11 h-11 rounded-xl bg-red-500/15 border border-red-500/40 flex items-center justify-center text-red-500 text-xl shrink-0">
+                <div class="glass-panel rounded-2xl p-4 flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-xl bg-neonMid/15 border border-neonMid/40 flex items-center justify-center text-neonMid text-xl shrink-0">
+                        <i class="fa-solid fa-thumbs-up"></i>
+                    </div>
+                    <div>
+                        <div class="text-[11px] text-gray-400 font-bold uppercase">Like + Comment පමණක්</div>
+                        <div class="text-base font-black text-white">දෙකම කළොත් <span class="text-neonMid">30 Coins</span></div>
+                        <div class="text-[11px] text-gray-400">YouTube හරහා පමණි</div>
+                    </div>
+                </div>
+
+                <div class="glass-panel rounded-2xl p-4 flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-xl bg-red-500/15 border border-red-500/40 flex items-center justify-center text-red-400 text-xl shrink-0">
                         <i class="fa-brands fa-youtube"></i>
                     </div>
                     <div>
-                        <div class="text-[11px] text-gray-400 font-bold uppercase">100% Organic Traffic</div>
-                        <div class="text-base font-black text-neon">Direct YouTube App</div>
-                        <div class="text-[11px] text-gray-400">කෙටි වීඩියෝ අවසන් වන තුරු</div>
+                        <div class="text-[11px] text-gray-400 font-bold uppercase">100% Organic External</div>
+                        <div class="text-base font-black text-neon">Direct YouTube</div>
+                        <div class="text-[11px] text-gray-400">No Embeds • No Referrer</div>
                     </div>
                 </div>
             </div>
 
-            <!-- ACTIVE WATCH SESSION TRACKER (Pops up when user opens YouTube) -->
-            <div id="activeWatchTracker" class="hidden glass-card border-2 border-neon rounded-3xl p-5 sm:p-6 shadow-neon-strong">
+            <!-- ACTIVE WATCH SESSION TRACKER -->
+            <div id="activeWatchTracker" class="hidden glass-panel border-2 border-neon rounded-3xl p-5 sm:p-6 shadow-neon-lg">
                 <div class="flex flex-col lg:flex-row items-center justify-between gap-5">
                     <div class="flex items-center gap-4 w-full lg:w-auto">
-                        <img id="trackerThumb" src="" alt="Thumbnail" class="w-28 h-20 object-cover rounded-2xl border-2 border-neon shrink-0">
+                        <img id="trackerThumb" src="https://placehold.co/160x100/050805/39FF14?text=SH+Sindu" alt="Video Thumbnail" class="w-28 h-20 object-cover rounded-2xl border-2 border-neon shrink-0">
                         <div>
                             <div class="inline-flex items-center gap-1.5 bg-neon text-black font-black text-[10px] px-2.5 py-0.5 rounded-full mb-1">
-                                <span class="w-2 h-2 rounded-full bg-black animate-ping"></span> YOUTUBE WATCHING IN PROGRESS
+                                <span class="w-2 h-2 rounded-full bg-black animate-ping"></span> YOUTUBE WATCH TIMER ACTIVE
                             </div>
                             <h3 id="trackerTitle" class="font-bold text-white text-sm sm:text-base line-clamp-1">Video Title</h3>
                             <p class="text-xs text-gray-300 mt-1">
-                                අනිවාර්ය කාලය: <span id="trackerRequiredText" class="text-neon font-black">10:00</span> | 
+                                අවශ්‍ය කාලය: <span id="trackerRequiredText" class="text-neon font-black">10:00</span> |
                                 ගත වූ කාලය: <span id="trackerElapsedText" class="text-shYellow font-black text-sm">00:00</span>
                             </p>
-                            <p class="text-[11px] text-shYellow mt-0.5">
-                                ⚠️ කොයින්ස් ලබා ගැනීමට කරුණාකර මෙම වීඩියෝව හැකි ඉක්මනින් අවසන් වන තුරු නරඹන්න!
-                            </p>
+                            <p id="trackerRuleHint" class="text-[11px] text-gray-400 mt-0.5"></p>
                         </div>
                     </div>
 
                     <div class="flex flex-wrap items-center gap-3 w-full lg:w-auto justify-end">
-                        <!-- Admin Quick Test Button (Only visible to supunsamarakoon78@gmail.com) -->
-                        <button id="adminSimulateWatchBtn" onclick="adminSimulateCompleteWatch()" class="hidden bg-purple-700 hover:bg-purple-600 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl border border-purple-400 transition">
-                            <i class="fa-solid fa-bolt mr-1"></i> Admin Fast-Verify
-                        </button>
-
-                        <button onclick="reopenCurrentYoutubeVideo()" class="bg-cardDark hover:bg-white/10 text-white border border-cardBorder text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition">
-                            <i class="fa-brands fa-youtube text-red-500 mr-1.5"></i> නැවත YouTube යන්න
+                        <button onclick="reopenCurrentYoutubeVideo()" class="bg-surface hover:bg-white/10 text-white border border-lineGreen text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition">
+                            <i class="fa-brands fa-youtube text-red-500 mr-1.5"></i> YouTube විවෘත කරන්න
                         </button>
 
                         <button id="claimCoinsTriggerBtn" onclick="attemptOpenClaimModal()" class="bg-gray-800 text-gray-400 cursor-not-allowed text-xs sm:text-sm font-black px-5 py-3 rounded-xl transition flex items-center gap-2">
@@ -334,241 +313,258 @@
                 </div>
             </div>
 
-            <!-- 1. ADMIN PRIORITY VIDEOS (ALWAYS FIRST AT THE TOP) -->
+            <!-- 1. PRIORITY VIDEOS (ADMIN EXCLUSIVE — ALWAYS FIRST AT TOP) -->
             <div>
                 <div class="flex items-center justify-between mb-4">
                     <div class="flex items-center gap-2.5">
                         <span class="w-3 h-3 rounded-full bg-neon shadow-neon"></span>
                         <h2 class="text-lg sm:text-xl font-black text-white tracking-tight">
-                            👑 OFFICIAL / PRIORITY VIDEOS (ප්‍රමුඛතා වීඩියෝ)
+                            👑 SH SINDU PRIORITY VIDEOS (මුලින්ම Play වන වීඩියෝ)
                         </h2>
                     </div>
                     <span class="text-xs font-extrabold bg-neon/15 border border-neon text-neon px-3 py-1 rounded-full">
-                        Watch First
+                        Priority #1
                     </span>
                 </div>
 
                 <div id="priorityVideosContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    <!-- Rendered dynamically -->
+                    <!-- Populated from DB -->
                 </div>
             </div>
 
-            <!-- 2. COMMUNITY BOOSTED VIDEOS (REGULAR USERS) -->
-            <div class="pt-6 border-t border-cardBorder">
+            <!-- 2. COMMUNITY BOOSTED VIDEOS -->
+            <div class="pt-6 border-t border-lineGreen">
                 <div class="flex items-center justify-between mb-4">
                     <div class="flex items-center gap-2.5">
                         <i class="fa-solid fa-fire text-shYellow text-lg"></i>
                         <h2 class="text-lg sm:text-xl font-extrabold text-white tracking-tight">
-                            සාමාජිකයින්ගේ වීඩියෝ (Community Videos)
+                            අනෙකුත් සාමාජිකයින්ගේ වීඩියෝ (Community Videos)
                         </h2>
                     </div>
                     <span id="communityVideosCounter" class="text-xs text-gray-400 font-bold">0 Videos</span>
                 </div>
 
                 <div id="communityVideosContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    <!-- Rendered dynamically -->
+                    <!-- Populated from DB -->
                 </div>
             </div>
         </section>
 
-        <!-- ==================== TAB 2: BOOST YOUR VIDEO ==================== -->
+        <!-- ==================== TAB 2: SUBMIT / BOOST VIDEO ==================== -->
         <section id="view-boost" class="hidden max-w-3xl mx-auto">
-            <div class="glass-card rounded-3xl p-6 sm:p-8 border-2 border-neon/40 shadow-neon">
+            <div class="glass-panel rounded-3xl p-6 sm:p-8 border-2 border-neon/40 shadow-neon">
                 <div class="flex items-center gap-3.5 mb-6">
                     <div class="w-12 h-12 rounded-2xl bg-neon text-black flex items-center justify-center text-2xl font-black shadow-neon shrink-0">
                         <i class="fa-solid fa-rocket"></i>
                     </div>
                     <div>
-                        <h2 class="text-xl sm:text-2xl font-black text-white">ඔබේ YouTube වීඩියෝව Boost කරන්න</h2>
-                        <p class="text-xs sm:text-sm text-gray-400">ඔබ උපයාගත් කොයින්ස් භාවිතා කර සැබෑ Views, Subscribers, Likes සහ Comments ලබාගන්න.</p>
+                        <h2 class="text-xl sm:text-2xl font-black text-white">ඔබේ YouTube වීඩියෝව Boost / Submit කරන්න</h2>
+                        <p class="text-xs sm:text-sm text-gray-400">ඔබ උපයාගත් කොයින්ස් භාවිතා කර වීඩියෝව Queue එකට එක් කරන්න (25 Coins / Min).</p>
                     </div>
                 </div>
 
                 <form onsubmit="submitBoostVideo(event)" class="space-y-5">
                     <div>
                         <label class="block text-xs font-extrabold text-gray-300 uppercase mb-2">YouTube Video Link (URL)</label>
-                        <input type="url" id="boostUrlInput" required placeholder="https://www.youtube.com/watch?v=..." 
-                            class="w-full bg-black border border-cardBorder focus:border-neon rounded-2xl px-4 py-3.5 text-sm text-white outline-none transition">
+                        <input type="url" id="boostUrlInput" required placeholder="https://www.youtube.com/watch?v=... හෝ https://youtu.be/..."
+                            class="w-full bg-black border border-lineGreen focus:border-neon rounded-2xl px-4 py-3.5 text-sm text-white outline-none transition">
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
                             <label class="block text-xs font-extrabold text-gray-300 uppercase mb-2">වීඩියෝවේ මාතෘකාව (Title)</label>
-                            <input type="text" id="boostTitleInput" required placeholder="උදා: Aluth Sinduwa 2026 - Official Audio" 
-                                class="w-full bg-black border border-cardBorder focus:border-neon rounded-2xl px-4 py-3.5 text-sm text-white outline-none transition">
+                            <input type="text" id="boostTitleInput" required placeholder="උදා: SH Sindu New Hit Track"
+                                class="w-full bg-black border border-lineGreen focus:border-neon rounded-2xl px-4 py-3.5 text-sm text-white outline-none transition">
                         </div>
 
                         <div>
-                            <label class="block text-xs font-extrabold text-gray-300 uppercase mb-2">වීඩියෝවේ කාලය (විනාඩි / Minutes)</label>
+                            <label class="block text-xs font-extrabold text-gray-300 uppercase mb-2">වීඩියෝවේ කාලය (Minutes)</label>
                             <input type="number" id="boostDurationInput" min="1" max="180" value="3" required oninput="recalculateBoostCost()"
-                                class="w-full bg-black border border-cardBorder focus:border-neon rounded-2xl px-4 py-3.5 text-sm text-white outline-none transition">
-                            <p class="text-[11px] text-gray-400 mt-1">විනාඩි 10ට අඩු නම් සම්පූර්ණ වීඩියෝවම නැරඹිය යුතුය.</p>
+                                class="w-full bg-black border border-lineGreen focus:border-neon rounded-2xl px-4 py-3.5 text-sm text-white outline-none transition">
+                            <p class="text-[11px] text-gray-400 mt-1">&gt;10m: පළමු 10m අනිවාර්යයි | &le;10m: සම්පූර්ණ කාලයම නැරඹිය යුතුයි.</p>
                         </div>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-xs font-extrabold text-gray-300 uppercase mb-2">Boost පැකේජය (Target Views)</label>
+                            <label class="block text-xs font-extrabold text-gray-300 uppercase mb-2">අවශ්‍ය Views ගණන (Target Views)</label>
                             <select id="boostViewsInput" onchange="recalculateBoostCost()"
-                                class="w-full bg-black border border-cardBorder focus:border-neon rounded-2xl px-4 py-3.5 text-sm text-white outline-none transition">
-                                <option value="5">Starter Pack - 5 Real Views</option>
-                                <option value="10" selected>Standard Pack - 10 Real Views</option>
-                                <option value="25">Pro Pack - 25 Real Views</option>
-                                <option value="50">Mega Pack - 50 Real Views</option>
+                                class="w-full bg-black border border-lineGreen focus:border-neon rounded-2xl px-4 py-3.5 text-sm text-white outline-none transition">
+                                <option value="5">5 Views</option>
+                                <option value="10" selected>10 Views</option>
+                                <option value="20">20 Views</option>
+                                <option value="50">50 Views</option>
                             </select>
                         </div>
 
                         <div>
-                            <label class="block text-xs font-extrabold text-gray-300 uppercase mb-2">අමතර Engagement (Sub / Like / Comment)</label>
+                            <label class="block text-xs font-extrabold text-gray-300 uppercase mb-2">Engagement Type</label>
                             <select id="boostEngagementInput" onchange="recalculateBoostCost()"
-                                class="w-full bg-black border border-cardBorder focus:border-neon rounded-2xl px-4 py-3.5 text-sm text-white outline-none transition">
-                                <option value="sub_like_comment">Subscribe + Like + Comment (+50 Coins/user)</option>
-                                <option value="like_comment">Like + Comment පමණක් (+30 Coins/user)</option>
-                                <option value="watch_only">Views පමණක් (+0 Coins/user)</option>
+                                class="w-full bg-black border border-lineGreen focus:border-neon rounded-2xl px-4 py-3.5 text-sm text-white outline-none transition">
+                                <option value="sub_like_comment">Subscribe + Like + Comment (+50 Coins/view)</option>
+                                <option value="like_comment">Like + Comment පමණක් (+30 Coins/view)</option>
+                                <option value="watch_only">Watch Time පමණක් (25 Coins/min)</option>
                             </select>
                         </div>
                     </div>
 
-                    <!-- Cost Box -->
                     <div class="bg-black border border-neon/40 rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
                         <div>
-                            <div class="text-xs text-gray-400">මුළු කොයින්ස් ගාස්තුව (Total Boost Cost):</div>
+                            <div class="text-xs text-gray-400">අවශ්‍ය මුළු කොයින්ස් (Total Cost):</div>
                             <div id="boostCostDisplay" class="text-2xl font-black text-shYellow">1,250 Coins</div>
-                            <div class="text-xs text-gray-400 mt-0.5">ඔබ සතු කොයින්ස්: <span id="boostUserCoinsDisplay" class="text-neon font-bold">0</span></div>
+                            <div id="boostCostBreakdown" class="text-[11px] text-gray-400 mt-0.5">3 min × 25 + 50 × 10 views</div>
+                            <div class="text-xs text-gray-400 mt-1">ඔබගේ Balance: <span id="boostUserCoinsDisplay" class="text-neon font-bold">0</span></div>
                         </div>
-                        <button type="submit" class="w-full sm:w-auto bg-neon hover:bg-neonMint text-black font-black px-6 py-3.5 rounded-2xl shadow-neon transition transform active:scale-95 flex items-center justify-center gap-2">
+
+                        <button id="submitBoostBtn" type="submit" class="w-full sm:w-auto bg-neon hover:bg-neonMid text-black font-black px-6 py-3.5 rounded-2xl shadow-neon transition transform active:scale-95 flex items-center justify-center gap-2">
                             <i class="fa-solid fa-paper-plane"></i>
-                            <span>වීඩියෝව ප්‍රචාරණය කරන්න</span>
+                            <span>Submit / Boost Video</span>
                         </button>
                     </div>
                 </form>
             </div>
         </section>
 
-        <!-- ==================== TAB 3: REFERRAL SYSTEM (100 + 100 COINS) ==================== -->
-        <section id="view-referral" class="hidden max-w-4xl mx-auto space-y-6">
-            <div class="glass-card rounded-3xl p-6 sm:p-10 border-2 border-shYellow/40 shadow-yellow-glow text-center">
-                <div class="w-16 h-16 rounded-2xl bg-shYellow/15 border-2 border-shYellow text-shYellow text-3xl flex items-center justify-center mx-auto mb-4 shadow-yellow-glow">
+        <!-- ==================== TAB 3: REFERRAL SYSTEM (+100 COINS EACH) ==================== -->
+        <section id="view-referral" class="hidden max-w-4xl mx-auto">
+            <div class="glass-panel rounded-3xl p-6 sm:p-10 border-2 border-shYellow/40 shadow-yellow-glow text-center">
+                <div class="w-16 h-16 rounded-2xl bg-shYellow/15 border-2 border-shYellow text-shYellow text-3xl flex items-center justify-center mx-auto mb-4">
                     <i class="fa-solid fa-users-rays"></i>
                 </div>
                 <h2 class="text-2xl sm:text-3xl font-black text-white">
-                    මිතුරන්ට ආරාධනා කර <span class="text-neon">100</span> + <span class="text-shYellow">100 Coins</span> දිනාගන්න!
+                    මිතුරන්ට ආරාධනා කර <span class="text-neon">100</span> + <span class="text-shYellow">100 Coins</span> ලබාගන්න!
                 </h2>
                 <p class="text-xs sm:text-sm text-gray-300 max-w-xl mx-auto mt-3 leading-relaxed">
-                    ඔබේ පුද්ගලික Referral Link එක මිතුරන්ට යවන්න. ඔවුන් එම ලින්ක් එකෙන් ලියාපදිංචි වී <strong>පළමු වීඩියෝව සම්පූර්ණයෙන්ම නැරඹූ වහාම</strong> ඔබට <strong>කොයින් 100ක්</strong> සහ ඔබේ මිතුරාට <strong>කොයින් 100ක්</strong> ස්වයංක්‍රීයව ලැබේ!
+                    ඔබේ Referral Link එකෙන් Join වන මිතුරා <strong>පළමු වීඩියෝව (First Video Task) සම්පූර්ණ කළ වහාම</strong>, ඔබට <strong>100 Coins</strong> සහ ඔබේ මිතුරාට <strong>100 Coins</strong> ස්වයංක්‍රීයව ලැබේ!
                 </p>
 
-                <div class="mt-6 max-w-xl mx-auto">
-                    <label class="block text-xs font-extrabold text-gray-400 uppercase mb-2 text-left">ඔබේ Referral Link එක (Share with Friends):</label>
+                <div class="mt-6 max-w-xl mx-auto text-left">
+                    <label class="block text-xs font-extrabold text-gray-400 uppercase mb-2">ඔබේ Referral Code & Shareable Link (?ref=UID):</label>
                     <div class="flex items-center gap-2 bg-black border-2 border-neon/50 rounded-2xl p-2">
-                        <input type="text" id="referralLinkField" readonly value="පළමුව Google Login වන්න..." 
+                        <input type="text" id="referralLinkField" readonly value="පළමුව Google Login වන්න..."
                             class="w-full bg-transparent text-xs sm:text-sm text-neon font-mono px-3 outline-none">
-                        <button onclick="copyUserReferralLink()" class="bg-neon hover:bg-neonMint text-black font-black text-xs sm:text-sm px-4 py-2.5 rounded-xl shrink-0 transition">
+                        <button onclick="copyReferralLink()" class="bg-neon hover:bg-neonMid text-black font-black text-xs sm:text-sm px-4 py-2.5 rounded-xl shrink-0 transition">
                             <i class="fa-solid fa-copy mr-1"></i> Copy
                         </button>
                     </div>
+                    <p class="text-[11px] text-gray-400 mt-2">
+                        Referral Code: <span id="userReferralCodeBadge" class="text-shYellow font-mono font-bold">-</span>
+                    </p>
                 </div>
 
-                <!-- Referral Stats -->
                 <div class="grid grid-cols-2 gap-4 max-w-md mx-auto mt-6">
-                    <div class="bg-black/80 border border-cardBorder rounded-2xl p-4">
-                        <div class="text-xs text-gray-400">සාර්ථක ආරාධනා</div>
+                    <div class="bg-black/80 border border-lineGreen rounded-2xl p-4">
+                        <div class="text-xs text-gray-400">සම්පූර්ණ වූ Referrals</div>
                         <div id="userReferralCount" class="text-2xl font-black text-neon mt-1">0</div>
                     </div>
-                    <div class="bg-black/80 border border-cardBorder rounded-2xl p-4">
-                        <div class="text-xs text-gray-400">Referral වලින් ලැබුණු Coins</div>
+                    <div class="bg-black/80 border border-lineGreen rounded-2xl p-4">
+                        <div class="text-xs text-gray-400">Referral Coins</div>
                         <div id="userReferralEarnings" class="text-2xl font-black text-shYellow mt-1">0</div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- ==================== TAB 4: LEADERBOARD & STATS ==================== -->
+        <!-- ==================== TAB 4: TOP EARNERS LEADERBOARD ==================== -->
         <section id="view-leaderboard" class="hidden max-w-4xl mx-auto">
-            <div class="glass-card rounded-3xl p-6 sm:p-8 border border-neon/30">
+            <div class="glass-panel rounded-3xl p-6 sm:p-8 border border-neon/30">
                 <div class="flex items-center justify-between mb-6">
                     <div class="flex items-center gap-3">
                         <i class="fa-solid fa-trophy text-2xl text-shYellow"></i>
                         <div>
-                            <h2 class="text-xl font-black text-white">Top Coin Earners (Leaderboard)</h2>
+                            <h2 class="text-xl font-black text-white">Top Coin Earners</h2>
                             <p class="text-xs text-gray-400">වැඩිම කොයින්ස් ප්‍රමාණයක් උපයා ඇති සාමාජිකයින්</p>
                         </div>
                     </div>
-                    <span id="totalPlatformUsersBadge" class="text-xs font-bold bg-neon/15 text-neon px-3 py-1 rounded-full">0 Members</span>
+                    <span id="totalMembersCount" class="text-xs font-bold bg-neon/15 text-neon px-3 py-1 rounded-full">0 Users</span>
                 </div>
 
-                <div id="leaderboardListContainer" class="space-y-3">
+                <div id="leaderboardList" class="space-y-3">
                     <!-- Rendered dynamically -->
                 </div>
             </div>
         </section>
 
-        <!-- ==================== TAB 5: MASTER ADMIN CONTROL PANEL ==================== -->
+        <!-- ==================== TAB 5: MASTER ADMIN PANEL (supunsamarakoon78@gmail.com ONLY) ==================== -->
         <section id="view-admin" class="hidden space-y-6">
-            <!-- Admin Banner -->
-            <div class="glass-card rounded-3xl p-6 border-2 border-neon shadow-neon flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-                <div>
-                    <span class="inline-flex items-center gap-1.5 bg-shYellow text-black font-black text-xs px-3 py-1 rounded-full mb-2">
-                        <i class="fa-solid fa-crown"></i> MASTER ADMIN CONTROL PANEL
-                    </span>
-                    <h2 class="text-2xl font-black text-white">Supun Samarakoon — Full Platform Control</h2>
-                    <p class="text-xs text-gray-300 mt-0.5">
-                        Admin Email: <span class="text-neon font-mono">supunsamarakoon78@gmail.com</span> • Unlimited Free Priority Uploads
-                    </p>
+            <!-- Admin Header & Platform Stats -->
+            <div class="glass-panel rounded-3xl p-6 border-2 border-neon shadow-neon">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <span class="inline-flex items-center gap-1.5 bg-shYellow text-black font-black text-xs px-3 py-1 rounded-full mb-2">
+                            <i class="fa-solid fa-crown"></i> MASTER ADMIN PANEL
+                        </span>
+                        <h2 class="text-2xl font-black text-white">Supun Samarakoon — Platform Control</h2>
+                        <p class="text-xs text-gray-300 mt-0.5">
+                            Authorized Master Admin: <span class="text-neon font-mono">supunsamarakoon78@gmail.com</span> • Unlimited 0-Coin Priority Videos
+                        </p>
+                    </div>
                 </div>
-                <button onclick="openSetupGuideModal()" class="bg-cardDark hover:bg-white/10 border border-shYellow text-shYellow text-xs font-extrabold px-4 py-2.5 rounded-xl flex items-center gap-2 transition">
-                    <i class="fa-solid fa-database"></i> Firebase Live Keys Guide
-                </button>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                    <div class="bg-black border border-lineGreen rounded-2xl p-4">
+                        <div class="text-[11px] text-gray-400 uppercase font-bold">Total Users</div>
+                        <div id="statTotalUsers" class="text-2xl font-black text-neon mt-1">0</div>
+                    </div>
+                    <div class="bg-black border border-lineGreen rounded-2xl p-4">
+                        <div class="text-[11px] text-gray-400 uppercase font-bold">Total Videos</div>
+                        <div id="statTotalVideos" class="text-2xl font-black text-white mt-1">0</div>
+                    </div>
+                    <div class="bg-black border border-lineGreen rounded-2xl p-4">
+                        <div class="text-[11px] text-gray-400 uppercase font-bold">Priority Videos</div>
+                        <div id="statPriorityVideos" class="text-2xl font-black text-shYellow mt-1">0</div>
+                    </div>
+                    <div class="bg-black border border-lineGreen rounded-2xl p-4">
+                        <div class="text-[11px] text-gray-400 uppercase font-bold">Fraud Flagged</div>
+                        <div id="statFraudUsers" class="text-2xl font-black text-red-400 mt-1">0</div>
+                    </div>
+                </div>
             </div>
 
-            <!-- Unlimited Priority Video Publisher -->
-            <div class="glass-card rounded-3xl p-6 border border-neon/40">
+            <!-- Add Unlimited 0-Coin Priority Video -->
+            <div class="glass-panel rounded-3xl p-6 border border-neon/40">
                 <h3 class="text-lg font-black text-neon mb-4 flex items-center gap-2">
-                    <i class="fa-solid fa-star text-shYellow"></i> ඔබේ Priority වීඩියෝවක් එක් කරන්න (Unlimited & Free — Always First)
+                    <i class="fa-solid fa-star text-shYellow"></i> අලුත් Priority වීඩියෝවක් එක් කරන්න (0 Coins • Always #1 at Top)
                 </h3>
-                <form onsubmit="submitAdminPriorityVideo(event)" class="grid grid-cols-1 md:grid-cols-4 gap-4">
-                    <input type="url" id="adminVidUrl" required placeholder="YouTube Video URL (https://youtu.be/...)" 
-                        class="bg-black border border-cardBorder focus:border-neon rounded-xl px-4 py-3 text-sm text-white outline-none">
-                    <input type="text" id="adminVidTitle" required placeholder="වීඩියෝවේ නම (Title)" 
-                        class="bg-black border border-cardBorder focus:border-neon rounded-xl px-4 py-3 text-sm text-white outline-none">
-                    <input type="number" id="adminVidDuration" min="1" max="240" value="10" required placeholder="විනාඩි ගණන (Minutes)" 
-                        class="bg-black border border-cardBorder focus:border-neon rounded-xl px-4 py-3 text-sm text-white outline-none">
-                    <button type="submit" class="bg-neon hover:bg-neonMint text-black font-black rounded-xl px-5 py-3 text-sm shadow-neon transition">
-                        <i class="fa-solid fa-plus mr-1"></i> Publish Priority Video
+                <form onsubmit="adminAddPriorityVideo(event)" class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <input type="url" id="adminVidUrl" required placeholder="YouTube Video Link"
+                        class="bg-black border border-lineGreen focus:border-neon rounded-xl px-4 py-3 text-sm text-white outline-none">
+                    <input type="text" id="adminVidTitle" required placeholder="වීඩියෝවේ මාතෘකාව"
+                        class="bg-black border border-lineGreen focus:border-neon rounded-xl px-4 py-3 text-sm text-white outline-none">
+                    <input type="number" id="adminVidDuration" min="1" max="240" value="12" required placeholder="කාලය (Minutes)"
+                        class="bg-black border border-lineGreen focus:border-neon rounded-xl px-4 py-3 text-sm text-white outline-none">
+                    <button type="submit" class="bg-neon hover:bg-neonMid text-black font-black rounded-xl px-5 py-3 text-sm shadow-neon transition">
+                        <i class="fa-solid fa-plus mr-1"></i> Add Priority Video
                     </button>
                 </form>
             </div>
 
-            <!-- Admin Management Columns: Videos & Users -->
+            <!-- Videos & Users Management Grid -->
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <!-- All Videos Control -->
-                <div class="glass-card rounded-3xl p-6 border border-cardBorder">
+                <!-- Video Management -->
+                <div class="glass-panel rounded-3xl p-6 border border-lineGreen">
                     <h3 class="text-base font-black text-white mb-4 flex items-center justify-between">
-                        <span><i class="fa-solid fa-film text-neon mr-2"></i> සියලුම වීඩියෝ පාලනය (All Videos)</span>
-                        <span id="adminVideosCountBadge" class="text-xs text-neon font-bold">0</span>
+                        <span><i class="fa-solid fa-film text-neon mr-2"></i> සියලුම වීඩියෝ පාලනය</span>
+                        <span id="adminVideosBadge" class="text-xs text-neon font-bold">0</span>
                     </h3>
-                    <div id="adminVideosList" class="space-y-3 max-h-[420px] overflow-y-auto pr-1">
-                        <!-- Rendered dynamically -->
-                    </div>
+                    <div id="adminVideosList" class="space-y-3 max-h-[440px] overflow-y-auto pr-1"></div>
                 </div>
 
-                <!-- All Users, Coins & Anti-Cheat Control -->
-                <div class="glass-card rounded-3xl p-6 border border-cardBorder">
+                <!-- User Coins, Ban & Fraud Flag Management -->
+                <div class="glass-panel rounded-3xl p-6 border border-lineGreen">
                     <h3 class="text-base font-black text-white mb-4 flex items-center justify-between">
-                        <span><i class="fa-solid fa-users-gear text-shYellow mr-2"></i> පරිශීලකයින්, කොයින්ස් සහ ආරක්ෂාව</span>
-                        <span id="adminUsersCountBadge" class="text-xs text-shYellow font-bold">0</span>
+                        <span><i class="fa-solid fa-users-gear text-shYellow mr-2"></i> පරිශීලකයින්, Coins සහ Fraud Flags</span>
+                        <span id="adminUsersBadge" class="text-xs text-shYellow font-bold">0</span>
                     </h3>
-                    <div id="adminUsersList" class="space-y-3 max-h-[420px] overflow-y-auto pr-1">
-                        <!-- Rendered dynamically -->
-                    </div>
+                    <div id="adminUsersList" class="space-y-3 max-h-[440px] overflow-y-auto pr-1"></div>
                 </div>
             </div>
         </section>
 
     </main>
 
-    <!-- ==================== MOBILE BOTTOM NAVIGATION BAR ==================== -->
-    <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 glass-card border-t border-neon/30 px-2 py-2 flex items-center justify-around">
+    <!-- ==================== MOBILE BOTTOM NAVIGATION ==================== -->
+    <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 glass-panel border-t border-neon/30 px-2 py-2 flex items-center justify-around">
         <button onclick="switchTab('earn')" data-tab="earn" class="mobile-nav-btn flex flex-col items-center text-neon font-bold text-[10px] py-1 px-2">
             <i class="fa-brands fa-youtube text-lg mb-0.5"></i>
             <span>Earn</span>
@@ -591,9 +587,9 @@
         </button>
     </nav>
 
-    <!-- ==================== MODAL 1: CLAIM WATCH & ENGAGEMENT COINS ==================== -->
+    <!-- ==================== CLAIM COINS & ENGAGEMENT MODAL ==================== -->
     <div id="claimCoinsModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
-        <div class="glass-card border-2 border-neon rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-neon-strong relative">
+        <div class="glass-panel border-2 border-neon rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-neon-lg relative">
             <button onclick="closeClaimModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white w-8 h-8 rounded-full bg-white/5 flex items-center justify-center">
                 <i class="fa-solid fa-xmark"></i>
             </button>
@@ -602,591 +598,557 @@
                 <div class="w-14 h-14 rounded-2xl bg-neon text-black mx-auto flex items-center justify-center text-2xl font-black mb-3 shadow-neon">
                     <i class="fa-solid fa-coins"></i>
                 </div>
-                <h3 class="text-xl font-black text-white">නැරඹුම් කාලය සම්පූර්ණයි!</h3>
-                <p class="text-xs text-shYellow mt-1">
+                <h3 class="text-xl font-black text-white">කොයින්ස් ලබාගන්න (Claim Rewards)</h3>
+                <p class="text-xs text-shYellow mt-1.5 leading-relaxed">
                     කොයින්ස් ලබා ගැනීමට කරුණාකර මෙම වීඩියෝව හැකි ඉක්මනින් අවසන් වන තුරු නරඹන්න (අතරමගදී නතර කළහොත් කොයින්ස් නොලැබේ)
                 </p>
             </div>
 
             <div class="space-y-3 mb-6">
                 <div class="bg-black border border-neon/40 rounded-2xl p-3.5 flex items-center justify-between">
-                    <span class="text-xs sm:text-sm font-bold text-white"><i class="fa-solid fa-clock text-neon mr-2"></i>Watch Time Reward</span>
-                    <span id="modalWatchRewardText" class="text-sm font-black text-neon">+250 Coins</span>
+                    <span class="text-xs sm:text-sm font-bold text-white"><i class="fa-solid fa-clock text-neon mr-2"></i>Watch Time (25 Coins/min)</span>
+                    <span id="modalWatchCoinsText" class="text-sm font-black text-neon">+0 Coins</span>
                 </div>
 
-                <label class="flex items-center justify-between bg-black border border-cardBorder hover:border-neon/60 rounded-2xl p-3.5 cursor-pointer transition">
+                <label class="flex items-center justify-between bg-black border border-lineGreen hover:border-neon/60 rounded-2xl p-3.5 cursor-pointer transition">
                     <div class="flex items-center gap-3">
-                        <input type="radio" name="claimEngagementOption" value="sub_like_comment" checked class="accent-[#39ff14] w-4 h-4">
+                        <input type="radio" name="engagementReward" value="sub_like_comment" checked class="accent-[#39FF14] w-4 h-4">
                         <div>
                             <div class="text-xs sm:text-sm font-bold text-white">Subscribe + Like + Comment</div>
-                            <div class="text-[11px] text-gray-400">YouTube හි තුනම සිදු කළා</div>
+                            <div class="text-[11px] text-gray-400">YouTube හි තුනම සිදු කළා (One-time)</div>
                         </div>
                     </div>
                     <span class="text-sm font-black text-shYellow">+50 Coins</span>
                 </label>
 
-                <label class="flex items-center justify-between bg-black border border-cardBorder hover:border-neon/60 rounded-2xl p-3.5 cursor-pointer transition">
+                <label class="flex items-center justify-between bg-black border border-lineGreen hover:border-neon/60 rounded-2xl p-3.5 cursor-pointer transition">
                     <div class="flex items-center gap-3">
-                        <input type="radio" name="claimEngagementOption" value="like_comment" class="accent-[#39ff14] w-4 h-4">
+                        <input type="radio" name="engagementReward" value="like_comment" class="accent-[#39FF14] w-4 h-4">
                         <div>
                             <div class="text-xs sm:text-sm font-bold text-white">Like + Comment පමණක්</div>
-                            <div class="text-[11px] text-gray-400">YouTube හි Like සහ Comment දැම්මා</div>
+                            <div class="text-[11px] text-gray-400">YouTube හි Like & Comment දැම්මා</div>
                         </div>
                     </div>
-                    <span class="text-sm font-black text-neonMint">+30 Coins</span>
+                    <span class="text-sm font-black text-neonMid">+30 Coins</span>
                 </label>
 
-                <label class="flex items-center justify-between bg-black border border-cardBorder hover:border-neon/60 rounded-2xl p-3.5 cursor-pointer transition">
+                <label class="flex items-center justify-between bg-black border border-lineGreen hover:border-neon/60 rounded-2xl p-3.5 cursor-pointer transition">
                     <div class="flex items-center gap-3">
-                        <input type="radio" name="claimEngagementOption" value="watch_only" class="accent-[#39ff14] w-4 h-4">
+                        <input type="radio" name="engagementReward" value="none" class="accent-[#39FF14] w-4 h-4">
                         <div>
-                            <div class="text-xs sm:text-sm font-bold text-white">වීඩියෝව නැරඹුවා පමණයි</div>
-                            <div class="text-[11px] text-gray-400">Watch reward පමණක් ලබාගන්න</div>
+                            <div class="text-xs sm:text-sm font-bold text-white">Watch Time පමණයි</div>
+                            <div class="text-[11px] text-gray-400">Engagement bonus නොමැතිව</div>
                         </div>
                     </div>
                     <span class="text-xs font-bold text-gray-400">+0 Coins</span>
                 </label>
             </div>
 
-            <button onclick="confirmAndClaimRewards()" class="w-full bg-neon hover:bg-neonMint text-black font-black py-3.5 rounded-2xl shadow-neon transition transform active:scale-95">
-                කොයින්ස් ගිණුමට බැර කරන්න (Claim Now)
+            <button onclick="finalizeClaimCoins()" class="w-full bg-neon hover:bg-neonMid text-black font-black py-3.5 rounded-2xl shadow-neon transition transform active:scale-95">
+                Confirm & Claim Coins
             </button>
         </div>
     </div>
 
-    <!-- ==================== MODAL 2: FIREBASE LIVE SETUP GUIDE ==================== -->
-    <div id="setupGuideModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
-        <div class="glass-card border-2 border-shYellow rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-yellow-glow relative max-h-[90vh] overflow-y-auto">
-            <button onclick="closeSetupGuideModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white w-8 h-8 rounded-full bg-white/5 flex items-center justify-center">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="fixed bottom-24 md:bottom-6 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
 
-            <div class="flex items-center gap-3 mb-4">
-                <div class="w-12 h-12 rounded-2xl bg-shYellow text-black flex items-center justify-center text-2xl font-black">
-                    <i class="fa-solid fa-fire"></i>
-                </div>
-                <div>
-                    <h3 class="text-xl font-black text-white">Firebase Live Setup Guide (Real Users සඳහා)</h3>
-                    <p class="text-xs text-shYellow">මෙම වෙබ් අඩවිය ලෝකයටම Live දැමීමට පියවර 4ක් පමණයි</p>
-                </div>
-            </div>
-
-            <ol class="space-y-3 text-xs sm:text-sm text-gray-200 list-decimal list-inside bg-black/70 border border-cardBorder rounded-2xl p-4 mb-5">
-                <li><a href="https://console.firebase.google.com/" target="_blank" rel="noopener noreferrer" class="text-neon underline font-bold">Firebase Console</a> වෙත ගොස් අලුත් Project එකක් (උදා: <code class="text-shYellow">sh-sindu-live</code>) සාදන්න.</li>
-                <li><strong>Authentication → Sign-in method</strong> වෙත ගොස් <strong>Google</strong> සක්‍රීය (Enable) කරන්න. ඔබ වෙබ් අඩවිය දමන Domain එක (උදා: <code class="text-neon">sh-sindu.netlify.app</code>) <strong>Authorized Domains</strong> වලට එක් කරන්න.</li>
-                <li><strong>Firestore Database → Create database</strong> වෙත ගොස් Database එකක් සාදන්න (Start in production/test mode).</li>
-                <li><strong>Project Settings → Your apps → Web (&lt;/&gt;)</strong> ක්ලික් කර ලැබෙන <code class="text-shYellow">firebaseConfig</code> කේතය පහත කොටුවට Paste කර <strong>Connect Live</strong> ඔබන්න (නැතහොත් කෙලින්ම HTML කෝඩ් එකේ ඉහළම ඇති <code class="text-neon">firebaseConfig</code> තුළට Paste කර Save කරන්න).</li>
-            </ol>
-
-            <label class="block text-xs font-extrabold text-gray-400 uppercase mb-2">Quick Connect: ඔබේ Firebase Config JSON එක මෙතනට Paste කරන්න:</label>
-            <textarea id="quickFirebaseJsonInput" rows="5" placeholder='{"apiKey": "AIzaSy...", "authDomain": "sh-sindu.firebaseapp.com", "projectId": "sh-sindu", "storageBucket": "sh-sindu.appspot.com", "messagingSenderId": "123456", "appId": "1:123456:web:abcdef"}'
-                class="w-full bg-black border border-cardBorder focus:border-neon rounded-2xl p-3 text-xs font-mono text-neon outline-none mb-4"></textarea>
-
-            <div class="flex flex-col sm:flex-row gap-3">
-                <button onclick="applyPastedFirebaseConfig()" class="flex-1 bg-neon hover:bg-neonMint text-black font-black py-3 rounded-2xl shadow-neon transition">
-                    <i class="fa-solid fa-plug mr-1"></i> Connect Live Firebase Now
-                </button>
-                <button onclick="demoQuickLoginAsAdmin()" id="demoAdminQuickBtn" class="bg-cardDark hover:bg-white/10 border border-shYellow text-shYellow font-bold text-xs px-4 py-3 rounded-2xl transition">
-                    Demo Admin Preview (Supun)
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Custom Toast Notification Container -->
-    <div id="toastStack" class="fixed bottom-20 md:bottom-6 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
-
-    <!-- ==================== FIREBASE & APP CORE SCRIPT ==================== -->
+    <!-- ==================== FIREBASE LIVE APPLICATION MODULE ==================== -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, collection, onSnapshot, increment } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import {
+            getAuth,
+            GoogleAuthProvider,
+            signInWithPopup,
+            signInWithRedirect,
+            getRedirectResult,
+            onAuthStateChanged,
+            signOut
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import {
+            getFirestore,
+            doc,
+            getDoc,
+            setDoc,
+            updateDoc,
+            deleteDoc,
+            collection,
+            onSnapshot,
+            increment
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-        // =========================================================================
-        // 1. FIREBASE CONFIGURATION PLACEHOLDERS (PASTE YOUR LIVE KEYS HERE)
-        // =========================================================================
-        let firebaseConfig = {
-            apiKey: "YOUR_API_KEY",
-            authDomain: "YOUR_AUTH_DOMAIN",
-            projectId: "YOUR_PROJECT_ID",
-            storageBucket: "YOUR_STORAGE_BUCKET",
-            messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-            appId: "YOUR_APP_ID"
+        // =====================================================================
+        // 1. LIVE FIREBASE CONFIGURATION (sh-sindu-11da4)
+        // =====================================================================
+        const firebaseConfig = {
+            apiKey: "AIzaSyCugoGtjvzRoz12KGzIe3_rmWEkeyEAa10",
+            authDomain: "sh-sindu-11da4.firebaseapp.com",
+            databaseURL: "https://sh-sindu-11da4-default-rtdb.firebaseio.com",
+            projectId: "sh-sindu-11da4",
+            storageBucket: "sh-sindu-11da4.firebasestorage.app",
+            messagingSenderId: "1051699325391",
+            appId: "1:1051699325391:web:c510125865acbe80bfcaba",
+            measurementId: "G-EP7LKC1C3P"
         };
 
-        // Master Admin Email with Full Platform Control & Unlimited Priority Uploads
         const MASTER_ADMIN_EMAIL = "supunsamarakoon78@gmail.com";
 
-        // App State
-        let appState = {
-            isLiveFirebase: false,
-            auth: null,
-            db: null,
-            currentUser: null, // Firestore user profile object
+        const fbApp = initializeApp(firebaseConfig);
+        const auth = getAuth(fbApp);
+        const db = getFirestore(fbApp);
+
+        // =====================================================================
+        // 2. APPLICATION STATE
+        // =====================================================================
+        const state = {
+            currentUserProfile: null,
             videos: [],
-            allUsers: [],
-            activeWatch: null, // { videoId, youtubeId, url, title, durationMinutes, requiredSeconds, startTime, bonusTestSec }
-            watchTimerId: null,
-            rapidClaimAttempts: 0
+            users: [],
+            activeSession: null, // { videoId, youtubeId, url, title, durationMinutes, requiredSeconds, startTimestamp, leftEarlyAt }
+            timerInterval: null,
+            earlyReturnStrikes: 0
         };
 
-        // =========================================================================
-        // 2. UTILITY FUNCTIONS (YOUTUBE ID PARSER, TOASTS, FORMATTERS)
-        // =========================================================================
-        function extractYouTubeVideoId(url) {
+        // =====================================================================
+        // 3. HELPERS & TOAST NOTIFICATIONS
+        // =====================================================================
+        function extractYouTubeId(url) {
             if (!url) return null;
-            const pattern = /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?|shorts)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/;
-            const match = url.match(pattern);
+            const regExp = /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?|shorts)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/;
+            const match = url.match(regExp);
             return (match && match[1]) ? match[1] : null;
         }
 
-        function formatSecondsMMSS(totalSeconds) {
-            const safe = Math.max(0, Math.floor(totalSeconds));
-            const mins = Math.floor(safe / 60);
-            const secs = safe % 60;
-            return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        function formatMMSS(sec) {
+            const safeSec = Math.max(0, Math.floor(sec));
+            const m = Math.floor(safeSec / 60);
+            const s = safeSec % 60;
+            return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
         }
 
-        window.showNotification = function(message, type = 'success') {
-            const stack = document.getElementById('toastStack');
-            const item = document.createElement('div');
-            const styles = {
+        function isMasterAdmin(userObj) {
+            return Boolean(userObj && (userObj.email || "").toLowerCase() === MASTER_ADMIN_EMAIL.toLowerCase());
+        }
+
+        window.notifyUser = function(msg, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            const palette = {
                 success: 'bg-black border-neon text-white shadow-neon',
                 error: 'bg-red-950 border-red-500 text-red-100',
                 warning: 'bg-yellow-950 border-shYellow text-yellow-100'
             };
-            const icons = {
+            const iconMap = {
                 success: 'fa-circle-check text-neon',
                 error: 'fa-triangle-exclamation text-red-400',
                 warning: 'fa-shield-halved text-shYellow'
             };
-            item.className = `pointer-events-auto border-l-4 ${styles[type]} rounded-2xl p-4 shadow-2xl flex items-center gap-3 transition-all duration-300 translate-y-2 opacity-0`;
-            item.innerHTML = `
-                <i class="fa-solid ${icons[type]} text-lg shrink-0"></i>
-                <div class="text-xs sm:text-sm font-semibold leading-snug">${message}</div>
+            toast.className = `pointer-events-auto border-l-4 ${palette[type]} rounded-2xl p-4 shadow-2xl flex items-center gap-3 transition-all duration-300 opacity-0 translate-y-2`;
+            toast.innerHTML = `
+                <i class="fa-solid ${iconMap[type]} text-lg shrink-0"></i>
+                <div class="text-xs sm:text-sm font-semibold leading-snug">${msg}</div>
             `;
-            stack.appendChild(item);
-            requestAnimationFrame(() => item.classList.remove('translate-y-2', 'opacity-0'));
+            container.appendChild(toast);
+            requestAnimationFrame(() => toast.classList.remove('opacity-0', 'translate-y-2'));
             setTimeout(() => {
-                item.classList.add('opacity-0', 'translate-y-2');
-                setTimeout(() => item.remove(), 300);
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
             }, 4500);
         };
 
-        // =========================================================================
-        // 3. FIREBASE INITIALIZATION & REAL-TIME LISTENERS (WITH DEMO FALLBACK)
-        // =========================================================================
-        function isFirebaseConfigured(cfg) {
-            return cfg && cfg.apiKey && cfg.apiKey !== "YOUR_API_KEY" && cfg.projectId && cfg.projectId !== "YOUR_PROJECT_ID";
-        }
-
-        async function bootstrapApplication() {
-            // Capture referral UID from URL (?ref=USER_UID)
-            const params = new URLSearchParams(window.location.search);
-            const refUid = params.get('ref');
-            if (refUid) {
-                sessionStorage.setItem('sh_sindu_referrer_uid', refUid.trim());
+        // =====================================================================
+        // 4. FIREBASE AUTHENTICATION & REAL-TIME FIRESTORE SYNC
+        // =====================================================================
+        async function initApp() {
+            // Store incoming referral UID from URL (?ref=UID)
+            const urlParams = new URLSearchParams(window.location.search);
+            const refCode = urlParams.get('ref');
+            if (refCode) {
+                sessionStorage.setItem('sh_sindu_ref_by', refCode.trim());
             }
 
-            // Check if environment provided __firebase_config
-            if (typeof __firebase_config !== 'undefined' && __firebase_config) {
-                try {
-                    const envCfg = JSON.parse(__firebase_config);
-                    if (isFirebaseConfigured(envCfg)) firebaseConfig = envCfg;
-                } catch (e) { console.warn("Env config parse skipped"); }
+            // Handle redirect result if popup was blocked on mobile browsers
+            try {
+                await getRedirectResult(auth);
+            } catch (err) {
+                console.warn("Redirect result check:", err.message);
             }
 
-            if (isFirebaseConfigured(firebaseConfig)) {
-                try {
-                    const fbApp = initializeApp(firebaseConfig);
-                    appState.auth = getAuth(fbApp);
-                    appState.db = getFirestore(fbApp);
-                    appState.isLiveFirebase = true;
-                    document.getElementById('demoModeBanner').classList.add('hidden');
-                    document.getElementById('demoAdminQuickBtn').classList.add('hidden');
+            // Real-time Videos Listener
+            onSnapshot(collection(db, "videos"), (snap) => {
+                const list = [];
+                snap.forEach((docSnap) => list.push({ id: docSnap.id, ...docSnap.data() }));
+                state.videos = list;
+                renderAll();
+            }, (err) => {
+                console.error("Videos listener error:", err);
+                notifyUser("Videos Database සම්බන්ධ වීමේ දෝෂයකි.", "error");
+            });
 
-                    setupLiveFirestoreListeners();
-                    setupFirebaseAuthListener();
-                    return;
-                } catch (err) {
-                    console.error("Firebase init error:", err);
-                    showNotification("Firebase සම්බන්ධ වීමේ දෝෂයකි: " + err.message, "error");
+            // Real-time Users Listener (Leaderboard, Referrals & Admin Controls)
+            onSnapshot(collection(db, "users"), (snap) => {
+                const uList = [];
+                snap.forEach((docSnap) => uList.push({ uid: docSnap.id, ...docSnap.data() }));
+                state.users = uList;
+
+                if (auth.currentUser) {
+                    const updatedMe = uList.find((u) => u.uid === auth.currentUser.uid);
+                    if (updatedMe) {
+                        state.currentUserProfile = updatedMe;
+                        resumePersistedWatchSessionIfAny(updatedMe);
+                    }
                 }
-            }
+                renderAll();
+            }, (err) => {
+                console.error("Users listener error:", err);
+            });
 
-            // Fallback Demo Mode when placeholder keys are still present
-            appState.isLiveFirebase = false;
-            document.getElementById('demoModeBanner').classList.remove('hidden');
-            loadDemoSeedData();
-            renderApplicationUI();
-        }
-
-        function setupFirebaseAuthListener() {
-            onAuthStateChanged(appState.auth, async (fbUser) => {
-                if (!fbUser) {
-                    appState.currentUser = null;
-                    renderApplicationUI();
+            // Auth State Listener
+            onAuthStateChanged(auth, async (firebaseUser) => {
+                if (!firebaseUser) {
+                    state.currentUserProfile = null;
+                    state.activeSession = null;
+                    if (state.timerInterval) clearInterval(state.timerInterval);
+                    document.getElementById('activeWatchTracker').classList.add('hidden');
+                    renderAll();
                     return;
                 }
 
-                const email = (fbUser.email || "").toLowerCase();
-                const isAdmin = email === MASTER_ADMIN_EMAIL;
-                const userRef = doc(appState.db, "users", fbUser.uid);
-                const snap = await getDoc(userRef);
+                const userDocRef = doc(db, "users", firebaseUser.uid);
+                const snap = await getDoc(userDocRef);
+                const normalizedEmail = (firebaseUser.email || "").toLowerCase();
+                const adminUser = normalizedEmail === MASTER_ADMIN_EMAIL.toLowerCase();
 
                 if (!snap.exists()) {
-                    const pendingReferrerUid = sessionStorage.getItem('sh_sindu_referrer_uid') || null;
-                    const newProfile = {
-                        uid: fbUser.uid,
-                        email: email,
-                        displayName: fbUser.displayName || email.split('@')[0],
-                        photoURL: fbUser.photoURL || "",
-                        coins: isAdmin ? 999999 : 0,
-                        referredBy: (pendingReferrerUid && pendingReferrerUid !== fbUser.uid) ? pendingReferrerUid : null,
-                        referralRewarded: false,
+                    const pendingRef = sessionStorage.getItem('sh_sindu_ref_by') || null;
+                    const validReferrer = (pendingRef && pendingRef !== firebaseUser.uid) ? pendingRef : null;
+
+                    const initialProfile = {
+                        uid: firebaseUser.uid,
+                        email: normalizedEmail,
+                        displayName: firebaseUser.displayName || normalizedEmail.split('@')[0],
+                        photoURL: firebaseUser.photoURL || "",
+                        coins: adminUser ? 999999 : 0,
+                        referredBy: validReferrer,
+                        referralClaimed: false,
                         referralCount: 0,
                         referralEarnings: 0,
                         completedVideos: [],
-                        isFraudFlagged: false,
-                        isBanned: false,
+                        engagementClaimed: {},
+                        boostBlocked: false,
+                        banned: false,
+                        activeWatch: null,
                         createdAt: Date.now()
                     };
-                    await setDoc(userRef, newProfile);
-                    appState.currentUser = newProfile;
+
+                    await setDoc(userDocRef, initialProfile);
+                    state.currentUserProfile = initialProfile;
                 } else {
-                    appState.currentUser = snap.data();
+                    state.currentUserProfile = snap.data();
                 }
 
-                if (appState.currentUser.isBanned) {
-                    showNotification("ඔබගේ ගිණුම පරිපාලක විසින් අවහිර (Banned) කර ඇත!", "error");
-                    await signOut(appState.auth);
+                if (state.currentUserProfile.banned) {
+                    notifyUser("ඔබගේ ගිණුම පරිපාලක විසින් අවහිර (Banned) කර ඇත.", "error");
+                    await signOut(auth);
                     return;
                 }
 
-                renderApplicationUI();
-                showNotification(isAdmin ? "👑 සාදරයෙන් පිළිගනිමු Supun! Master Admin පාලනය සක්‍රීයයි." : `සාදරයෙන් පිළිගනිමු ${appState.currentUser.displayName}!`, "success");
+                resumePersistedWatchSessionIfAny(state.currentUserProfile);
+                renderAll();
+                notifyUser(
+                    adminUser
+                        ? "👑 සාදරයෙන් පිළිගනිමු Supun! Master Admin Panel සක්‍රීයයි."
+                        : `සාදරයෙන් පිළිගනිමු ${state.currentUserProfile.displayName}!`,
+                    "success"
+                );
             });
         }
 
-        function setupLiveFirestoreListeners() {
-            // Listen to Videos Collection
-            onSnapshot(collection(appState.db, "videos"), (snapshot) => {
-                const list = [];
-                snapshot.forEach(d => list.push({ id: d.id, ...d.data() }));
-                appState.videos = list;
-                renderApplicationUI();
-            }, (err) => console.error("Videos snapshot error:", err));
+        function resumePersistedWatchSessionIfAny(profile) {
+            if (!profile || !profile.activeWatch || state.activeSession) return;
+            const aw = profile.activeWatch;
+            if (!aw.videoId || !aw.startTimestamp) return;
+            const vid = state.videos.find((v) => v.id === aw.videoId);
+            if (!vid) return;
 
-            // Listen to Users Collection (For Leaderboard, Referrals & Admin Control)
-            onSnapshot(collection(appState.db, "users"), (snapshot) => {
-                const uList = [];
-                snapshot.forEach(d => uList.push({ uid: d.id, ...d.data() }));
-                appState.allUsers = uList;
-                if (appState.currentUser) {
-                    const freshMe = uList.find(u => u.uid === appState.currentUser.uid);
-                    if (freshMe) appState.currentUser = freshMe;
-                }
-                renderApplicationUI();
-            }, (err) => console.error("Users snapshot error:", err));
+            const reqMins = vid.durationMinutes > 10 ? 10 : vid.durationMinutes;
+            state.activeSession = {
+                videoId: vid.id,
+                youtubeId: vid.youtubeId,
+                url: vid.url,
+                title: vid.title,
+                durationMinutes: vid.durationMinutes,
+                requiredSeconds: Math.ceil(reqMins * 60),
+                startTimestamp: aw.startTimestamp
+            };
+            startWatchInterval();
         }
 
-        // Demo Mode Seed Data (Only runs if Firebase keys are still placeholders)
-        function loadDemoSeedData() {
-            appState.videos = [
-                {
-                    id: "demo_priority_1",
-                    youtubeId: "jfKfPfyJRdk",
-                    url: "https://www.youtube.com/watch?v=jfKfPfyJRdk",
-                    title: "SH Sindu Official Nonstop DJ Mix 2026 - Music for You (Subscribe & Support)",
-                    durationMinutes: 12,
-                    isAdminPriority: true,
-                    ownerEmail: MASTER_ADMIN_EMAIL,
-                    ownerName: "SH Sindu Official",
-                    targetViews: 99999,
-                    completedCount: 184,
-                    engagementType: "sub_like_comment",
-                    createdAt: Date.now()
-                },
-                {
-                    id: "demo_priority_2",
-                    youtubeId: "5qap5aO4i9A",
-                    url: "https://www.youtube.com/watch?v=5qap5aO4i9A",
-                    title: "SH Sindu Viral Sinhala Mashup - Watch Full Video & Comment",
-                    durationMinutes: 3,
-                    isAdminPriority: true,
-                    ownerEmail: MASTER_ADMIN_EMAIL,
-                    ownerName: "SH Sindu Official",
-                    targetViews: 99999,
-                    completedCount: 96,
-                    engagementType: "sub_like_comment",
-                    createdAt: Date.now() - 5000
-                },
-                {
-                    id: "demo_comm_1",
-                    youtubeId: "DWcJFNfaw9c",
-                    url: "https://www.youtube.com/watch?v=DWcJFNfaw9c",
-                    title: "Chill Sinhala Acoustic & Lofi Beats - Study & Relax",
-                    durationMinutes: 10,
-                    isAdminPriority: false,
-                    ownerEmail: "sahan.beats@gmail.com",
-                    ownerName: "Sahan Beats",
-                    targetViews: 25,
-                    completedCount: 8,
-                    engagementType: "like_comment",
-                    createdAt: Date.now() - 20000
-                }
-            ];
-            appState.allUsers = [
-                {
-                    uid: "admin_supun_uid",
-                    email: MASTER_ADMIN_EMAIL,
-                    displayName: "Supun Samarakoon (Admin)",
-                    coins: 999999,
-                    referralCount: 14,
-                    referralEarnings: 1400,
-                    completedVideos: [],
-                    isFraudFlagged: false,
-                    isBanned: false
-                }
-            ];
-        }
-
-        // =========================================================================
-        // 4. AUTHENTICATION ACTIONS (GOOGLE SIGN-IN)
-        // =========================================================================
         window.signInWithGoogle = async function() {
-            if (!appState.isLiveFirebase) {
-                openSetupGuideModal();
-                showNotification("Live Google Login සඳහා Firebase Keys ඇතුළත් කරන්න, නැතහොත් 'Demo Admin Preview' ඔබන්න.", "warning");
-                return;
-            }
+            const provider = new GoogleAuthProvider();
+            provider.setCustomParameters({ prompt: 'select_account' });
             try {
-                const provider = new GoogleAuthProvider();
-                await signInWithPopup(appState.auth, provider);
-            } catch (error) {
-                showNotification("Google Login අසාර්ථක විය: " + error.message, "error");
+                await signInWithPopup(auth, provider);
+            } catch (err) {
+                if (err.code === 'auth/popup-blocked' || err.code === 'auth/operation-not-supported-in-this-environment' || err.code === 'auth/popup-closed-by-user') {
+                    try {
+                        await signInWithRedirect(auth, provider);
+                    } catch (redirErr) {
+                        notifyUser("Google Login දෝෂයකි: " + redirErr.message, "error");
+                    }
+                } else {
+                    notifyUser("Google Login අසාර්ථක විය: " + err.message, "error");
+                }
             }
-        };
-
-        window.demoQuickLoginAsAdmin = function() {
-            appState.currentUser = appState.allUsers[0];
-            closeSetupGuideModal();
-            renderApplicationUI();
-            showNotification("👑 Demo Mode: Supun Admin ලෙස පිවිසියා!", "success");
         };
 
         window.handleSignOut = async function() {
-            if (appState.watchTimerId) clearInterval(appState.watchTimerId);
-            appState.activeWatch = null;
-            if (appState.isLiveFirebase && appState.auth) {
-                await signOut(appState.auth);
+            if (state.timerInterval) clearInterval(state.timerInterval);
+            state.activeSession = null;
+            document.getElementById('activeWatchTracker').classList.add('hidden');
+            try {
+                await signOut(auth);
+                switchTab('earn');
+                notifyUser("ඔබ ගිණුමෙන් ඉවත් විය.", "warning");
+            } catch (err) {
+                notifyUser("Logout දෝෂයකි: " + err.message, "error");
             }
-            appState.currentUser = null;
-            switchTab('earn');
-            renderApplicationUI();
-            showNotification("ඔබ ගිණුමෙන් ඉවත් විය.", "warning");
         };
 
-        // =========================================================================
-        // 5. 100% ORGANIC YOUTUBE REDIRECT & STRICT ANTI-CHEAT WATCH VERIFICATION
-        // =========================================================================
-        window.launchOrganicYouTubeWatch = async function(videoId) {
-            if (!appState.currentUser) {
-                showNotification("කොයින්ස් ඉපයීමට කරුණාකර පළමුව Google Login වන්න!", "warning");
+        // =====================================================================
+        // 5. 100% ORGANIC YOUTUBE LAUNCH & STRICT ANTI-CHEAT WATCH TIMER
+        // =====================================================================
+        window.startExternalYouTubeWatch = async function(videoId) {
+            if (!auth.currentUser || !state.currentUserProfile) {
+                notifyUser("කොයින්ස් ඉපයීමට පළමුව Google Login වන්න!", "warning");
                 signInWithGoogle();
                 return;
             }
 
-            if (appState.currentUser.isBanned) {
-                showNotification("ඔබගේ ගිණුම අවහිර කර ඇත.", "error");
+            if (state.currentUserProfile.banned) {
+                notifyUser("ඔබගේ ගිණුම අවහිර කර ඇත.", "error");
                 return;
             }
 
-            const video = appState.videos.find(v => v.id === videoId);
+            const video = state.videos.find((v) => v.id === videoId);
             if (!video) return;
 
-            if ((appState.currentUser.completedVideos || []).includes(video.id)) {
-                showNotification("ඔබ දැනටමත් මෙම වීඩියෝව සඳහා කොයින්ස් ලබාගෙන ඇත!", "warning");
+            if ((state.currentUserProfile.completedVideos || []).includes(video.id)) {
+                notifyUser("ඔබ දැනටමත් මෙම වීඩියෝව සඳහා කොයින්ස් ලබාගෙන ඇත!", "warning");
                 return;
             }
 
-            // RULE: Videos > 10 mins require first 10 mins (600s). Videos <= 10 mins require FULL duration!
-            const mandatoryMinutes = video.durationMinutes > 10 ? 10 : video.durationMinutes;
-            const requiredSeconds = Math.ceil(mandatoryMinutes * 60);
-            const startTime = Date.now();
+            // Rule:
+            // - Videos > 10 minutes: first 10 minutes (600s) are mandatory.
+            // - Videos <= 10 minutes (e.g., 2-3 min short videos): must watch full duration until completion.
+            const requiredMinutes = video.durationMinutes > 10 ? 10 : video.durationMinutes;
+            const requiredSeconds = Math.ceil(requiredMinutes * 60);
+            const serverSyncedStart = Date.now();
 
-            appState.activeWatch = {
+            const sessionData = {
                 videoId: video.id,
                 youtubeId: video.youtubeId,
                 url: video.url,
                 title: video.title,
                 durationMinutes: video.durationMinutes,
-                mandatoryMinutes: mandatoryMinutes,
                 requiredSeconds: requiredSeconds,
-                startTime: startTime,
-                bonusTestSec: 0
+                startTimestamp: serverSyncedStart
             };
 
-            // Save watchStartTime in Firestore for server-side audit trail
-            if (appState.isLiveFirebase) {
-                try {
-                    await updateDoc(doc(appState.db, "users", appState.currentUser.uid), {
-                        activeWatchVideoId: video.id,
-                        watchStartTime: startTime
-                    });
-                } catch (e) { console.warn("Timestamp sync note:", e); }
+            state.activeSession = sessionData;
+            state.earlyReturnStrikes = 0;
+
+            // Persist startTimestamp in Firestore so page refresh cannot reset clock
+            try {
+                await updateDoc(doc(db, "users", auth.currentUser.uid), {
+                    activeWatch: sessionData
+                });
+            } catch (err) {
+                console.warn("Failed to sync activeWatch timestamp:", err);
             }
 
-            // Open YouTube in new tab/app with NO REFERRER (100% organic traffic to YouTube)
+            // Open YouTube externally with no referrer so YouTube never sees traffic from this site
             window.open(video.url, '_blank', 'noopener,noreferrer');
 
-            // Update Tracker UI
-            const tracker = document.getElementById('activeWatchTracker');
-            tracker.classList.remove('hidden');
-            document.getElementById('trackerThumb').src = `https://img.youtube.com/vi/${video.youtubeId}/hqdefault.jpg`;
-            document.getElementById('trackerTitle').textContent = video.title;
-            document.getElementById('trackerRequiredText').textContent = formatSecondsMMSS(requiredSeconds);
-
-            const simBtn = document.getElementById('adminSimulateWatchBtn');
-            if (appState.currentUser.email === MASTER_ADMIN_EMAIL) {
-                simBtn.classList.remove('hidden');
-            } else {
-                simBtn.classList.add('hidden');
-            }
-
-            if (appState.watchTimerId) clearInterval(appState.watchTimerId);
-            appState.watchTimerId = setInterval(tickWatchTimer, 1000);
-            tickWatchTimer();
-
-            tracker.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            showNotification("YouTube විවෘත විය! වීඩියෝව අවසන් වන තුරු නරඹා නැවත පැමිණෙන්න.", "success");
+            startWatchInterval();
+            document.getElementById('activeWatchTracker').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            notifyUser("YouTube විවෘත විය! අවශ්‍ය කාලය සම්පූර්ණ වන තුරු නරඹා නැවත පැමිණෙන්න.", "success");
         };
 
         window.reopenCurrentYoutubeVideo = function() {
-            if (!appState.activeWatch) return;
-            window.open(appState.activeWatch.url, '_blank', 'noopener,noreferrer');
+            if (!state.activeSession) return;
+            window.open(state.activeSession.url, '_blank', 'noopener,noreferrer');
         };
 
-        window.adminSimulateCompleteWatch = function() {
-            if (!appState.currentUser || appState.currentUser.email !== MASTER_ADMIN_EMAIL || !appState.activeWatch) return;
-            appState.activeWatch.bonusTestSec += appState.activeWatch.requiredSeconds;
-            tickWatchTimer();
-            showNotification("Admin Fast-Verify: නැරඹුම් කාලය සම්පූර්ණයි.", "success");
-        };
+        function startWatchInterval() {
+            if (!state.activeSession) return;
+            const sess = state.activeSession;
 
-        function tickWatchTimer() {
-            if (!appState.activeWatch) return;
-            const realElapsed = Math.floor((Date.now() - appState.activeWatch.startTime) / 1000);
+            const tracker = document.getElementById('activeWatchTracker');
+            tracker.classList.remove('hidden');
+            document.getElementById('trackerThumb').src = `https://img.youtube.com/vi/${sess.youtubeId}/hqdefault.jpg`;
+            document.getElementById('trackerTitle').textContent = sess.title;
+            document.getElementById('trackerRequiredText').textContent = formatMMSS(sess.requiredSeconds);
+            document.getElementById('trackerRuleHint').textContent = sess.durationMinutes > 10
+                ? `විනාඩි 10ට වැඩි වීඩියෝවකි: පළමු විනාඩි 10 (600s) අනිවාර්යයි. විනාඩියකට 25 Coins.`
+                : `කෙටි/සාමාන්‍ය වීඩියෝවකි (${sess.durationMinutes} min): සම්පූර්ණයෙන්ම අවසන් වන තුරු නැරඹිය යුතුයි.`;
 
-            // Detect backward clock tampering
-            if (realElapsed < -5) {
-                triggerFraudPenalty("System clock manipulation detected!");
-                return;
+            if (state.timerInterval) clearInterval(state.timerInterval);
+
+            const updateDisplay = () => {
+                if (!state.activeSession) return;
+                const elapsedSec = Math.floor((Date.now() - state.activeSession.startTimestamp) / 1000);
+
+                // Anti-cheat: clock moved backwards
+                if (elapsedSec < -3) {
+                    flagAccountForBoostFraud("System clock rollback detected during watch timer.");
+                    return;
+                }
+
+                document.getElementById('trackerElapsedText').textContent = formatMMSS(elapsedSec);
+
+                const btn = document.getElementById('claimCoinsTriggerBtn');
+                const icon = document.getElementById('claimTriggerIcon');
+                const label = document.getElementById('claimTriggerText');
+
+                if (elapsedSec >= state.activeSession.requiredSeconds) {
+                    btn.className = "bg-neon hover:bg-neonMid text-black cursor-pointer text-xs sm:text-sm font-black px-5 py-3 rounded-xl shadow-neon transition flex items-center gap-2 animate-pulse";
+                    icon.className = "fa-solid fa-unlock";
+                    label.textContent = "Claim Coins Now";
+                } else {
+                    const rem = state.activeSession.requiredSeconds - elapsedSec;
+                    btn.className = "bg-gray-800 text-gray-400 cursor-not-allowed text-xs sm:text-sm font-black px-5 py-3 rounded-xl transition flex items-center gap-2";
+                    icon.className = "fa-solid fa-lock";
+                    label.textContent = `තව ${formatMMSS(rem)} නරඹන්න`;
+                }
+            };
+
+            updateDisplay();
+            state.timerInterval = setInterval(updateDisplay, 1000);
+        }
+
+        // Detect when user returns to this tab too early
+        document.addEventListener("visibilitychange", () => {
+            if (document.visibilityState === "visible" && state.activeSession && auth.currentUser) {
+                const elapsedSec = Math.floor((Date.now() - state.activeSession.startTimestamp) / 1000);
+                if (elapsedSec < state.activeSession.requiredSeconds && !isMasterAdmin(state.currentUserProfile)) {
+                    state.earlyReturnStrikes += 1;
+                    if (state.earlyReturnStrikes >= 4) {
+                        flagAccountForBoostFraud("Repeated early tab return / attempted timer skip.");
+                    } else {
+                        const rem = state.activeSession.requiredSeconds - elapsedSec;
+                        notifyUser(`තව ${formatMMSS(rem)} YouTube හි නරඹන්න! අතරමගදී නතර කළහොත් කොයින්ස් නොලැබේ.`, "warning");
+                    }
+                }
             }
+        });
 
-            const totalElapsed = realElapsed + appState.activeWatch.bonusTestSec;
-            document.getElementById('trackerElapsedText').textContent = formatSecondsMMSS(totalElapsed);
-
-            const btn = document.getElementById('claimCoinsTriggerBtn');
-            const icon = document.getElementById('claimTriggerIcon');
-            const text = document.getElementById('claimTriggerText');
-
-            if (totalElapsed >= appState.activeWatch.requiredSeconds) {
-                btn.className = "bg-neon hover:bg-neonMint text-black cursor-pointer text-xs sm:text-sm font-black px-5 py-3 rounded-xl shadow-neon transition flex items-center gap-2 animate-pulse";
-                icon.className = "fa-solid fa-unlock";
-                text.textContent = "Verify & Claim Coins";
-            } else {
-                const remaining = appState.activeWatch.requiredSeconds - totalElapsed;
-                btn.className = "bg-gray-800 text-gray-400 cursor-not-allowed text-xs sm:text-sm font-black px-5 py-3 rounded-xl transition flex items-center gap-2";
-                icon.className = "fa-solid fa-lock";
-                text.textContent = `තව ${formatSecondsMMSS(remaining)} නරඹන්න`;
+        async function flagAccountForBoostFraud(reasonText) {
+            if (!auth.currentUser || !state.currentUserProfile || isMasterAdmin(state.currentUserProfile)) return;
+            try {
+                await updateDoc(doc(db, "users", auth.currentUser.uid), {
+                    boostBlocked: true
+                });
+                state.currentUserProfile.boostBlocked = true;
+                renderAll();
+                notifyUser(`⚠️ වංචාවෙන් ලබා ගත් කොයින්ස් වලින් Boost කිරීම අවහිර කරන ලදී (${reasonText}).`, "error");
+            } catch (err) {
+                console.error("Failed to set boostBlocked:", err);
             }
         }
 
         window.attemptOpenClaimModal = function() {
-            if (!appState.activeWatch || !appState.currentUser) return;
-            const realElapsed = Math.floor((Date.now() - appState.activeWatch.startTime) / 1000);
-            const totalElapsed = realElapsed + appState.activeWatch.bonusTestSec;
+            if (!state.activeSession || !auth.currentUser) return;
+            const elapsedSec = Math.floor((Date.now() - state.activeSession.startTimestamp) / 1000);
 
-            // Block premature claims & detect rapid cheating
-            if (totalElapsed < appState.activeWatch.requiredSeconds) {
-                const rem = appState.activeWatch.requiredSeconds - totalElapsed;
-                showNotification(`කොයින්ස් ලබා ගැනීමට තව ${formatSecondsMMSS(rem)} YouTube හි නරඹන්න! (අතරමගදී නතර කළහොත් කොයින්ස් නොලැබේ)`, "error");
-
-                if (realElapsed < 10 && appState.currentUser.email !== MASTER_ADMIN_EMAIL) {
-                    appState.rapidClaimAttempts++;
-                    if (appState.rapidClaimAttempts >= 3) {
-                        triggerFraudPenalty("Repeated rapid premature claim attempts (<10s)!");
+            if (elapsedSec < state.activeSession.requiredSeconds) {
+                const rem = state.activeSession.requiredSeconds - elapsedSec;
+                notifyUser(`කාලය තවමත් සම්පූර්ණ නැත! තව ${formatMMSS(rem)} YouTube හි නරඹන්න.`, "error");
+                if (elapsedSec < 12 && !isMasterAdmin(state.currentUserProfile)) {
+                    state.earlyReturnStrikes += 2;
+                    if (state.earlyReturnStrikes >= 4) {
+                        flagAccountForBoostFraud("Repeated early claim attempt.");
                     }
                 }
                 return;
             }
 
-            // Calculate 25 coins per minute watched (capped at video's full duration)
-            const effectiveMinutes = Math.min(
-                Math.ceil(appState.activeWatch.durationMinutes),
-                Math.max(Math.ceil(appState.activeWatch.mandatoryMinutes), Math.floor(totalElapsed / 60))
+            // 25 coins per minute:
+            // - For >10m video: minimum 10m (250 coins) once >=10m watched, scaling per full minute up to video duration.
+            // - For <=10m video: full duration watched -> durationMinutes * 25 coins.
+            const watchedMinutes = Math.min(
+                state.activeSession.durationMinutes,
+                Math.max(
+                    state.activeSession.durationMinutes > 10 ? 10 : state.activeSession.durationMinutes,
+                    Math.floor(elapsedSec / 60)
+                )
             );
-            const watchCoins = effectiveMinutes * 25;
+            const watchCoinsEarned = Math.ceil(watchedMinutes) * 25;
 
-            document.getElementById('modalWatchRewardText').textContent = `+${watchCoins} Coins (${effectiveMinutes} min)`;
+            document.getElementById('modalWatchCoinsText').textContent = `+${watchCoinsEarned} Coins (${Math.ceil(watchedMinutes)} min × 25)`;
             document.getElementById('claimCoinsModal').classList.remove('hidden');
         };
 
         window.closeClaimModal = () => document.getElementById('claimCoinsModal').classList.add('hidden');
 
-        window.confirmAndClaimRewards = async function() {
-            if (!appState.activeWatch || !appState.currentUser) return;
+        window.finalizeClaimCoins = async function() {
+            if (!state.activeSession || !auth.currentUser || !state.currentUserProfile) return;
 
-            const realElapsed = Math.floor((Date.now() - appState.activeWatch.startTime) / 1000);
-            const totalElapsed = realElapsed + appState.activeWatch.bonusTestSec;
-
-            if (totalElapsed < appState.activeWatch.requiredSeconds) {
-                triggerFraudPenalty("Bypassed watch duration lock!");
+            const elapsedSec = Math.floor((Date.now() - state.activeSession.startTimestamp) / 1000);
+            if (elapsedSec < state.activeSession.requiredSeconds) {
                 closeClaimModal();
+                flagAccountForBoostFraud("Claimed before required watch time completed.");
                 return;
             }
 
-            const effectiveMinutes = Math.min(
-                Math.ceil(appState.activeWatch.durationMinutes),
-                Math.max(Math.ceil(appState.activeWatch.mandatoryMinutes), Math.floor(totalElapsed / 60))
+            const watchedMinutes = Math.min(
+                state.activeSession.durationMinutes,
+                Math.max(
+                    state.activeSession.durationMinutes > 10 ? 10 : state.activeSession.durationMinutes,
+                    Math.floor(elapsedSec / 60)
+                )
             );
-            const watchCoins = effectiveMinutes * 25;
+            const watchCoins = Math.ceil(watchedMinutes) * 25;
 
-            const choice = document.querySelector('input[name="claimEngagementOption"]:checked')?.value || 'watch_only';
-            let bonusCoins = 0;
-            if (choice === 'sub_like_comment') bonusCoins = 50;
-            else if (choice === 'like_comment') bonusCoins = 30;
+            const selectedEng = document.querySelector('input[name="engagementReward"]:checked')?.value || 'none';
+            const claimedMap = { ...(state.currentUserProfile.engagementClaimed || {}) };
+            const vidId = state.activeSession.videoId;
 
-            const totalReward = watchCoins + bonusCoins;
-            const watchedVideoId = appState.activeWatch.videoId;
-
-            // Check First-Time Referral Bonus (100 Coins to Referrer + 100 Coins to New User)
-            let referralBonusGiven = 0;
-            const me = appState.currentUser;
-            if (me.referredBy && !me.referralRewarded) {
-                referralBonusGiven = 100;
+            let engagementCoins = 0;
+            if (!claimedMap[vidId]) {
+                if (selectedEng === 'sub_like_comment') {
+                    engagementCoins = 50;
+                    claimedMap[vidId] = 'sub_like_comment';
+                } else if (selectedEng === 'like_comment') {
+                    engagementCoins = 30;
+                    claimedMap[vidId] = 'like_comment';
+                }
             }
 
-            const finalCoinsToAdd = totalReward + referralBonusGiven;
-            const updatedCompletedList = [...(me.completedVideos || []), watchedVideoId];
+            // Referral Reward: +100 coins to referrer AND +100 coins to referred user upon completing first video task
+            let refBonusForMe = 0;
+            const shouldPayReferral = Boolean(state.currentUserProfile.referredBy && !state.currentUserProfile.referralClaimed);
+            if (shouldPayReferral) {
+                refBonusForMe = 100;
+            }
 
-            if (appState.isLiveFirebase) {
-                // Update Current User in Firestore
-                const myDocRef = doc(appState.db, "users", me.uid);
-                await updateDoc(myDocRef, {
-                    coins: increment(finalCoinsToAdd),
-                    completedVideos: updatedCompletedList,
-                    referralRewarded: me.referredBy ? true : me.referralRewarded,
-                    activeWatchVideoId: null,
-                    watchStartTime: null
+            const totalAward = watchCoins + engagementCoins + refBonusForMe;
+            const updatedCompleted = Array.from(new Set([...(state.currentUserProfile.completedVideos || []), vidId]));
+
+            try {
+                const myRef = doc(db, "users", auth.currentUser.uid);
+                await updateDoc(myRef, {
+                    coins: increment(totalAward),
+                    completedVideos: updatedCompleted,
+                    engagementClaimed: claimedMap,
+                    referralClaimed: shouldPayReferral ? true : Boolean(state.currentUserProfile.referralClaimed),
+                    activeWatch: null
                 });
 
-                // Reward the Referrer (+100 Coins) if eligible
-                if (referralBonusGiven === 100 && me.referredBy) {
-                    const referrerDocRef = doc(appState.db, "users", me.referredBy);
+                if (shouldPayReferral && state.currentUserProfile.referredBy) {
+                    const referrerDocRef = doc(db, "users", state.currentUserProfile.referredBy);
                     const refSnap = await getDoc(referrerDocRef);
-                    if (refSnap.exists() && !refSnap.data().isFraudFlagged) {
+                    if (refSnap.exists() && !refSnap.data().banned) {
                         await updateDoc(referrerDocRef, {
                             coins: increment(100),
                             referralCount: increment(1),
@@ -1195,256 +1157,251 @@
                     }
                 }
 
-                // Increment Video Completed Count
-                const vidDocRef = doc(appState.db, "videos", watchedVideoId);
-                await updateDoc(vidDocRef, {
+                await updateDoc(doc(db, "videos", vidId), {
                     completedCount: increment(1)
                 });
-            } else {
-                // Demo Mode State Update
-                me.coins += finalCoinsToAdd;
-                me.completedVideos = updatedCompletedList;
-                if (referralBonusGiven === 100) me.referralRewarded = true;
-                const v = appState.videos.find(x => x.id === watchedVideoId);
-                if (v) v.completedCount = (v.completedCount || 0) + 1;
+
+                clearInterval(state.timerInterval);
+                state.activeSession = null;
+                state.earlyReturnStrikes = 0;
+                document.getElementById('activeWatchTracker').classList.add('hidden');
+                closeClaimModal();
+
+                const extraMsg = refBonusForMe > 0 ? " + 100 Referral Bonus!" : "";
+                notifyUser(`🎉 සාර්ථකයි! ඔබට +${totalAward} Coins${extraMsg} ලැබුණා!`, "success");
+            } catch (err) {
+                notifyUser("Coins Claim කිරීමේදී දෝෂයකි: " + err.message, "error");
             }
-
-            clearInterval(appState.watchTimerId);
-            appState.activeWatch = null;
-            appState.rapidClaimAttempts = 0;
-            document.getElementById('activeWatchTracker').classList.add('hidden');
-            closeClaimModal();
-            renderApplicationUI();
-
-            const refText = referralBonusGiven > 0 ? " + 100 Referral Bonus!" : "";
-            showNotification(`🎉 සුභ පැතුම්! ඔබට +${finalCoinsToAdd} Coins${refText} හිමිවිය!`, "success");
         };
 
-        async function triggerFraudPenalty(reason) {
-            if (!appState.currentUser || appState.currentUser.email === MASTER_ADMIN_EMAIL) return;
-            if (appState.isLiveFirebase) {
-                await updateDoc(doc(appState.db, "users", appState.currentUser.uid), {
-                    isFraudFlagged: true
-                });
-            } else {
-                appState.currentUser.isFraudFlagged = true;
-            }
-            renderApplicationUI();
-            showNotification(`⚠️ වංචාවෙන් ලබා ගත් කොයින්ස් වලින් වීඩියෝ Boost කිරීම අවහිර කර ඇත! (${reason})`, "error");
-        }
-
-        // =========================================================================
-        // 6. USER VIDEO BOOST SUBMISSION & ADMIN UNLIMITED PRIORITY UPLOADS
-        // =========================================================================
+        // =====================================================================
+        // 6. SUBMIT / BOOST VIDEO (USER COINS)
+        // =====================================================================
         window.recalculateBoostCost = function() {
-            const dur = parseInt(document.getElementById('boostDurationInput').value) || 1;
-            const views = parseInt(document.getElementById('boostViewsInput').value) || 5;
+            const minutes = Math.max(1, parseInt(document.getElementById('boostDurationInput').value) || 1);
+            const views = Math.max(1, parseInt(document.getElementById('boostViewsInput').value) || 5);
             const eng = document.getElementById('boostEngagementInput').value;
 
-            const billableMins = dur > 10 ? 10 : dur;
-            const watchCost = billableMins * 25;
-            const engCost = eng === 'sub_like_comment' ? 50 : (eng === 'like_comment' ? 30 : 0);
-            const total = (watchCost + engCost) * views;
+            const billableMins = minutes > 10 ? 10 : minutes;
+            const watchCostPerView = billableMins * 25;
+            const engCostPerView = eng === 'sub_like_comment' ? 50 : (eng === 'like_comment' ? 30 : 0);
+            const totalCost = (watchCostPerView + engCostPerView) * views;
 
-            const isAdmin = appState.currentUser && appState.currentUser.email === MASTER_ADMIN_EMAIL;
-            document.getElementById('boostCostDisplay').textContent = isAdmin ? "FREE (Admin Unlimited)" : `${total.toLocaleString()} Coins`;
-            document.getElementById('boostUserCoinsDisplay').textContent = appState.currentUser ? (isAdmin ? "∞" : appState.currentUser.coins.toLocaleString()) : "0";
-            return total;
+            const adminNow = isMasterAdmin(state.currentUserProfile);
+            document.getElementById('boostCostDisplay').textContent = adminNow ? "0 Coins (Admin Free)" : `${totalCost.toLocaleString()} Coins`;
+            document.getElementById('boostCostBreakdown').textContent = `${billableMins}m × 25 + ${engCostPerView} engagement × ${views} views`;
+            document.getElementById('boostUserCoinsDisplay').textContent = state.currentUserProfile
+                ? (adminNow ? "∞ UNLIMITED" : `${(state.currentUserProfile.coins || 0).toLocaleString()} Coins`)
+                : "0 Coins";
+
+            const submitBtn = document.getElementById('submitBoostBtn');
+            if (state.currentUserProfile && state.currentUserProfile.boostBlocked && !adminNow) {
+                submitBtn.disabled = true;
+                submitBtn.className = "w-full sm:w-auto bg-red-900/60 text-red-300 border border-red-500/50 cursor-not-allowed font-black px-6 py-3.5 rounded-2xl flex items-center justify-center gap-2";
+                submitBtn.innerHTML = `<i class="fa-solid fa-ban"></i> <span>Boost Blocked (Fraud Flag)</span>`;
+            } else {
+                submitBtn.disabled = false;
+                submitBtn.className = "w-full sm:w-auto bg-neon hover:bg-neonMid text-black font-black px-6 py-3.5 rounded-2xl shadow-neon transition transform active:scale-95 flex items-center justify-center gap-2";
+                submitBtn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> <span>Submit / Boost Video</span>`;
+            }
+
+            return totalCost;
         };
 
         window.submitBoostVideo = async function(e) {
             e.preventDefault();
-            if (!appState.currentUser) {
-                showNotification("වීඩියෝවක් Boost කිරීමට පළමුව Google Login වන්න!", "warning");
+            if (!auth.currentUser || !state.currentUserProfile) {
+                notifyUser("වීඩියෝවක් Boost කිරීමට පළමුව Google Login වන්න!", "warning");
                 signInWithGoogle();
                 return;
             }
 
-            if (appState.currentUser.isFraudFlagged) {
-                showNotification("වංචාවෙන් ලබා ගත් කොයින්ස් වලින් වීඩියෝ Boost කිරීම අවහිර කර ඇත!", "error");
+            const adminNow = isMasterAdmin(state.currentUserProfile);
+            if (state.currentUserProfile.boostBlocked && !adminNow) {
+                notifyUser("ඔබගේ ගිණුමෙන් වීඩියෝ Boost කිරීම අවහිර කර ඇත (boostBlocked: true).", "error");
                 return;
             }
 
-            const url = document.getElementById('boostUrlInput').value.trim();
+            const rawUrl = document.getElementById('boostUrlInput').value.trim();
             const title = document.getElementById('boostTitleInput').value.trim();
-            const duration = parseInt(document.getElementById('boostDurationInput').value) || 1;
-            const targetViews = parseInt(document.getElementById('boostViewsInput').value) || 10;
-            const engType = document.getElementById('boostEngagementInput').value;
+            const durationMinutes = Math.max(1, parseInt(document.getElementById('boostDurationInput').value) || 1);
+            const targetViews = Math.max(1, parseInt(document.getElementById('boostViewsInput').value) || 10);
+            const engagementType = document.getElementById('boostEngagementInput').value;
 
-            const ytId = extractYouTubeVideoId(url);
+            const ytId = extractYouTubeId(rawUrl);
             if (!ytId) {
-                showNotification("කරුණාකර නිවැරදි YouTube Video Link එකක් ඇතුළත් කරන්න!", "error");
+                notifyUser("කරුණාකර වලංගු YouTube Video Link එකක් ඇතුළත් කරන්න!", "error");
                 return;
             }
 
-            const isAdmin = appState.currentUser.email === MASTER_ADMIN_EMAIL;
-            const totalCost = recalculateBoostCost();
-
-            if (!isAdmin && appState.currentUser.coins < totalCost) {
-                showNotification(`ප්‍රමාණවත් කොයින්ස් නොමැත! අවශ්‍ය කොයින්ස්: ${totalCost.toLocaleString()}`, "error");
+            const cost = recalculateBoostCost();
+            if (!adminNow && (state.currentUserProfile.coins || 0) < cost) {
+                notifyUser(`ප්‍රමාණවත් Coins නොමැත! අවශ්‍ය Coins: ${cost.toLocaleString()}`, "error");
                 return;
             }
 
-            const videoPayload = {
-                youtubeId: ytId,
-                url: `https://www.youtube.com/watch?v=${ytId}`,
-                title: title,
-                durationMinutes: duration,
-                isAdminPriority: isAdmin,
-                ownerUid: appState.currentUser.uid,
-                ownerEmail: appState.currentUser.email,
-                ownerName: appState.currentUser.displayName,
-                targetViews: isAdmin ? 99999 : targetViews,
-                completedCount: 0,
-                engagementType: engType,
-                createdAt: Date.now()
-            };
-
-            if (appState.isLiveFirebase) {
-                if (!isAdmin) {
-                    await updateDoc(doc(appState.db, "users", appState.currentUser.uid), {
-                        coins: increment(-totalCost)
+            try {
+                if (!adminNow) {
+                    await updateDoc(doc(db, "users", auth.currentUser.uid), {
+                        coins: increment(-cost)
                     });
                 }
-                const newVidRef = doc(collection(appState.db, "videos"));
-                await setDoc(newVidRef, videoPayload);
-            } else {
-                if (!isAdmin) appState.currentUser.coins -= totalCost;
-                appState.videos.unshift({ id: "vid_" + Date.now(), ...videoPayload });
-            }
 
-            e.target.reset();
-            recalculateBoostCost();
-            switchTab('earn');
-            renderApplicationUI();
-            showNotification(isAdmin ? "👑 ඔබේ Priority වීඩියෝව ඉහළින්ම ප්‍රකාශයට පත් විය!" : "🚀 ඔබේ වීඩියෝව සාර්ථකව Boost ලැයිස්තුවට එක් විය!", "success");
+                const newVidRef = doc(collection(db, "videos"));
+                await setDoc(newVidRef, {
+                    youtubeId: ytId,
+                    url: `https://www.youtube.com/watch?v=${ytId}`,
+                    title: title,
+                    durationMinutes: durationMinutes,
+                    isPriority: adminNow,
+                    ownerUid: auth.currentUser.uid,
+                    ownerEmail: state.currentUserProfile.email,
+                    ownerName: state.currentUserProfile.displayName,
+                    targetViews: adminNow ? 999999 : targetViews,
+                    completedCount: 0,
+                    engagementType: engagementType,
+                    createdAt: Date.now()
+                });
+
+                e.target.reset();
+                recalculateBoostCost();
+                switchTab('earn');
+                notifyUser("🚀 ඔබේ වීඩියෝව සාර්ථකව Queue එකට එක් කරන ලදී!", "success");
+            } catch (err) {
+                notifyUser("වීඩියෝව එක් කිරීමේදී දෝෂයකි: " + err.message, "error");
+            }
         };
 
-        // =========================================================================
-        // 7. MASTER ADMIN CONTROL ACTIONS
-        // =========================================================================
-        window.submitAdminPriorityVideo = async function(e) {
+        // =====================================================================
+        // 7. MASTER ADMIN PANEL ACTIONS (supunsamarakoon78@gmail.com ONLY)
+        // =====================================================================
+        window.adminAddPriorityVideo = async function(e) {
             e.preventDefault();
-            if (!appState.currentUser || appState.currentUser.email !== MASTER_ADMIN_EMAIL) return;
-
-            const url = document.getElementById('adminVidUrl').value.trim();
-            const title = document.getElementById('adminVidTitle').value.trim();
-            const duration = parseInt(document.getElementById('adminVidDuration').value) || 10;
-
-            const ytId = extractYouTubeVideoId(url);
-            if (!ytId) {
-                showNotification("නිවැරදි YouTube Link එකක් ඇතුළත් කරන්න!", "error");
+            if (!isMasterAdmin(state.currentUserProfile)) {
+                notifyUser("Master Admin අවසරය නොමැත!", "error");
                 return;
             }
 
-            const priorityData = {
-                youtubeId: ytId,
-                url: `https://www.youtube.com/watch?v=${ytId}`,
-                title: title,
-                durationMinutes: duration,
-                isAdminPriority: true,
-                ownerUid: appState.currentUser.uid,
-                ownerEmail: MASTER_ADMIN_EMAIL,
-                ownerName: "SH Sindu Official",
-                targetViews: 99999,
-                completedCount: 0,
-                engagementType: "sub_like_comment",
-                createdAt: Date.now()
-            };
+            const rawUrl = document.getElementById('adminVidUrl').value.trim();
+            const title = document.getElementById('adminVidTitle').value.trim();
+            const durationMinutes = Math.max(1, parseInt(document.getElementById('adminVidDuration').value) || 10);
+            const ytId = extractYouTubeId(rawUrl);
 
-            if (appState.isLiveFirebase) {
-                const newDoc = doc(collection(appState.db, "videos"));
-                await setDoc(newDoc, priorityData);
-            } else {
-                appState.videos.unshift({ id: "admin_vid_" + Date.now(), ...priorityData });
+            if (!ytId) {
+                notifyUser("නිවැරදි YouTube Link එකක් ඇතුළත් කරන්න!", "error");
+                return;
             }
 
-            e.target.reset();
-            renderApplicationUI();
-            showNotification("👑 OFFICIAL / PRIORITY වීඩියෝව ඉහළින්ම ප්‍රකාශයට පත් විය!", "success");
-        };
+            try {
+                const newDoc = doc(collection(db, "videos"));
+                await setDoc(newDoc, {
+                    youtubeId: ytId,
+                    url: `https://www.youtube.com/watch?v=${ytId}`,
+                    title: title,
+                    durationMinutes: durationMinutes,
+                    isPriority: true,
+                    ownerUid: auth.currentUser.uid,
+                    ownerEmail: MASTER_ADMIN_EMAIL,
+                    ownerName: "SH Sindu Official",
+                    targetViews: 999999,
+                    completedCount: 0,
+                    engagementType: "sub_like_comment",
+                    createdAt: Date.now()
+                });
 
-        window.adminRemoveVideo = async function(videoId) {
-            if (!appState.currentUser || appState.currentUser.email !== MASTER_ADMIN_EMAIL) return;
-            if (appState.isLiveFirebase) {
-                await deleteDoc(doc(appState.db, "videos", videoId));
-            } else {
-                appState.videos = appState.videos.filter(v => v.id !== videoId);
-                renderApplicationUI();
+                e.target.reset();
+                notifyUser("👑 Priority වීඩියෝව (0 Coins) ඉහළින්ම එක් කරන ලදී!", "success");
+            } catch (err) {
+                notifyUser("දෝෂයකි: " + err.message, "error");
             }
-            showNotification("වීඩියෝව ඉවත් කරන ලදී.", "warning");
         };
 
-        window.adminToggleBan = async function(targetUid, currentBanState) {
-            if (!appState.currentUser || appState.currentUser.email !== MASTER_ADMIN_EMAIL) return;
-            if (appState.isLiveFirebase) {
-                await updateDoc(doc(appState.db, "users", targetUid), { isBanned: !currentBanState });
-            } else {
-                const u = appState.allUsers.find(x => x.uid === targetUid);
-                if (u) u.isBanned = !currentBanState;
-                renderApplicationUI();
+        window.adminDeleteVideo = async function(videoId) {
+            if (!isMasterAdmin(state.currentUserProfile)) return;
+            try {
+                await deleteDoc(doc(db, "videos", videoId));
+                notifyUser("වීඩියෝව ඉවත් කරන ලදී.", "warning");
+            } catch (err) {
+                notifyUser("Delete දෝෂයකි: " + err.message, "error");
             }
-            showNotification("User Ban තත්ත්වය යාවත්කාලීන කරන ලදී.", "success");
         };
 
-        window.adminToggleFraud = async function(targetUid, currentFraudState) {
-            if (!appState.currentUser || appState.currentUser.email !== MASTER_ADMIN_EMAIL) return;
-            if (appState.isLiveFirebase) {
-                await updateDoc(doc(appState.db, "users", targetUid), { isFraudFlagged: !currentFraudState });
-            } else {
-                const u = appState.allUsers.find(x => x.uid === targetUid);
-                if (u) u.isFraudFlagged = !currentFraudState;
-                renderApplicationUI();
+        window.adminTogglePriority = async function(videoId, currentFlag) {
+            if (!isMasterAdmin(state.currentUserProfile)) return;
+            try {
+                await updateDoc(doc(db, "videos", videoId), { isPriority: !currentFlag });
+                notifyUser("Priority තත්ත්වය යාවත්කාලීන කරන ලදී.", "success");
+            } catch (err) {
+                notifyUser("දෝෂයකි: " + err.message, "error");
             }
-            showNotification("Fraud Flag තත්ත්වය යාවත්කාලීන කරන ලදී.", "success");
         };
 
-        window.adminAdjustUserCoins = async function(targetUid, delta) {
-            if (!appState.currentUser || appState.currentUser.email !== MASTER_ADMIN_EMAIL) return;
-            if (appState.isLiveFirebase) {
-                await updateDoc(doc(appState.db, "users", targetUid), { coins: increment(delta) });
-            } else {
-                const u = appState.allUsers.find(x => x.uid === targetUid);
-                if (u) u.coins = Math.max(0, u.coins + delta);
-                renderApplicationUI();
+        window.adminChangeCoins = async function(targetUid, delta) {
+            if (!isMasterAdmin(state.currentUserProfile)) return;
+            try {
+                await updateDoc(doc(db, "users", targetUid), { coins: increment(delta) });
+                notifyUser(`Coins ${delta > 0 ? '+' + delta : delta} යාවත්කාලීන කරන ලදී.`, "success");
+            } catch (err) {
+                notifyUser("දෝෂයකි: " + err.message, "error");
             }
-            showNotification(`Coins ${delta > 0 ? '+' + delta : delta} යාවත්කාලීන කරන ලදී.`, "success");
         };
 
-        // =========================================================================
-        // 8. REFERRAL COPY & NAVIGATION & SETUP MODAL
-        // =========================================================================
-        window.copyUserReferralLink = function() {
-            if (!appState.currentUser) {
+        window.adminClearFraudFlag = async function(targetUid, currentBlocked) {
+            if (!isMasterAdmin(state.currentUserProfile)) return;
+            try {
+                await updateDoc(doc(db, "users", targetUid), { boostBlocked: !currentBlocked });
+                notifyUser("Boost Fraud Flag තත්ත්වය වෙනස් කරන ලදී.", "success");
+            } catch (err) {
+                notifyUser("දෝෂයකි: " + err.message, "error");
+            }
+        };
+
+        window.adminToggleBanUser = async function(targetUid, currentBanned) {
+            if (!isMasterAdmin(state.currentUserProfile)) return;
+            try {
+                await updateDoc(doc(db, "users", targetUid), { banned: !currentBanned });
+                notifyUser("User Ban තත්ත්වය යාවත්කාලීන කරන ලදී.", "warning");
+            } catch (err) {
+                notifyUser("දෝෂයකි: " + err.message, "error");
+            }
+        };
+
+        // =====================================================================
+        // 8. REFERRAL COPY & TAB NAVIGATION
+        // =====================================================================
+        window.copyReferralLink = function() {
+            if (!auth.currentUser) {
+                notifyUser("Referral Link ලබාගැනීමට පළමුව Google Login වන්න!", "warning");
                 signInWithGoogle();
                 return;
             }
-            const field = document.getElementById('referralLinkField');
-            field.select();
+            const input = document.getElementById('referralLinkField');
+            input.select();
             document.execCommand('copy');
-            showNotification("Referral Link එක Copy විය! මිතුරන්ට Share කර 100 + 100 Coins දිනාගන්න.", "success");
+            notifyUser("Referral Link එක Copy විය! මිතුරන්ට Share කර +100 Coins දිනාගන්න.", "success");
         };
 
-        window.switchTab = function(tabName) {
-            ['earn', 'boost', 'referral', 'leaderboard', 'admin'].forEach(t => {
-                document.getElementById(`view-${t}`).classList.add('hidden');
-            });
-            document.getElementById(`view-${tabName}`).classList.remove('hidden');
+        window.switchTab = function(tab) {
+            if (tab === 'admin' && !isMasterAdmin(state.currentUserProfile)) {
+                notifyUser("Master Admin Panel වෙත ප්‍රවේශ විය හැක්කේ supunsamarakoon78@gmail.com හට පමණි.", "error");
+                tab = 'earn';
+            }
 
-            // Desktop nav styling
-            document.querySelectorAll('.nav-btn').forEach(btn => {
-                if (btn.dataset.tab === tabName) {
-                    btn.classList.remove('bg-cardDark', 'text-gray-300', 'border', 'border-cardBorder');
-                    btn.classList.add('bg-neon', 'text-black', 'shadow-neon');
+            ['earn', 'boost', 'referral', 'leaderboard', 'admin'].forEach((name) => {
+                document.getElementById(`view-${name}`).classList.add('hidden');
+            });
+            document.getElementById(`view-${tab}`).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach((btn) => {
+                if (btn.dataset.tab === tab) {
+                    btn.className = "nav-btn bg-neon text-black font-extrabold px-4 py-2.5 rounded-xl text-sm flex items-center gap-2 shadow-neon transition";
                 } else {
-                    btn.classList.remove('bg-neon', 'text-black', 'shadow-neon');
-                    btn.classList.add('bg-cardDark', 'text-gray-300', 'border', 'border-cardBorder');
+                    btn.className = "nav-btn bg-surface text-gray-300 hover:text-white border border-lineGreen font-bold px-4 py-2.5 rounded-xl text-sm flex items-center gap-2 transition";
                 }
             });
 
-            // Mobile nav styling
-            document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
-                if (btn.dataset.tab === tabName) {
+            document.querySelectorAll('.mobile-nav-btn').forEach((btn) => {
+                if (btn.dataset.tab === tab) {
                     btn.classList.remove('text-gray-400');
                     btn.classList.add('text-neon');
                 } else {
@@ -1453,94 +1410,81 @@
                 }
             });
 
-            if (tabName === 'boost') recalculateBoostCost();
+            if (tab === 'boost') recalculateBoostCost();
         };
 
-        window.openSetupGuideModal = () => document.getElementById('setupGuideModal').classList.remove('hidden');
-        window.closeSetupGuideModal = () => document.getElementById('setupGuideModal').classList.add('hidden');
-
-        window.applyPastedFirebaseConfig = function() {
-            try {
-                const raw = document.getElementById('quickFirebaseJsonInput').value.trim();
-                const parsed = JSON.parse(raw);
-                if (!isFirebaseConfigured(parsed)) throw new Error("Invalid keys");
-                firebaseConfig = parsed;
-                closeSetupGuideModal();
-                bootstrapApplication();
-                showNotification("Firebase Live Database සම්බන්ධ විය! දැන් Google Login භාවිතා කළ හැක.", "success");
-            } catch (err) {
-                showNotification("කරුණාකර නිවැරදි JSON Config එකක් Paste කරන්න.", "error");
-            }
-        };
-
-        // =========================================================================
+        // =====================================================================
         // 9. UI RENDERING ENGINE
-        // =========================================================================
-        function buildVideoCardMarkup(video) {
-            const isDone = appState.currentUser && (appState.currentUser.completedVideos || []).includes(video.id);
+        // =====================================================================
+        function buildVideoCard(video) {
+            const completedList = state.currentUserProfile?.completedVideos || [];
+            const alreadyWatched = completedList.includes(video.id);
             const reqMins = video.durationMinutes > 10 ? 10 : video.durationMinutes;
-            const watchCoins = Math.ceil(reqMins) * 25;
-            const bonusCoins = video.engagementType === 'sub_like_comment' ? 50 : (video.engagementType === 'like_comment' ? 30 : 0);
-            const maxReward = watchCoins + bonusCoins;
-            const thumbSrc = `https://img.youtube.com/vi/${video.youtubeId}/hqdefault.jpg`;
+            const watchReward = Math.ceil(reqMins) * 25;
+            const engReward = video.engagementType === 'sub_like_comment' ? 50 : (video.engagementType === 'like_comment' ? 30 : 0);
+            const maxCoins = watchReward + engReward;
+            const thumbUrl = `https://img.youtube.com/vi/${video.youtubeId}/hqdefault.jpg`;
 
             return `
-                <div class="${video.isAdminPriority ? 'priority-glow-card' : 'glass-card'} rounded-3xl overflow-hidden flex flex-col justify-between transition transform hover:-translate-y-1">
+                <div class="${video.isPriority ? 'priority-card' : 'glass-panel'} rounded-3xl overflow-hidden flex flex-col justify-between transition transform hover:-translate-y-1">
                     <div>
-                        <!-- Thumbnail Only (100% No Embeds) -->
+                        <!-- Thumbnail Only (Zero Embedded Player) -->
                         <div class="relative aspect-video bg-black overflow-hidden group">
-                            <img src="${thumbSrc}" onerror="this.src='https://placehold.co/640x360/08080a/39ff14?text=SH+Sindu+Video'" alt="${video.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            <img src="${thumbUrl}"
+                                onerror="this.src='https://placehold.co/640x360/050805/39FF14?text=SH+Sindu'"
+                                alt="${video.title}"
+                                class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                             <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/25 to-transparent"></div>
 
-                            ${video.isAdminPriority ? `
-                                <span class="absolute top-3 left-3 bg-neon text-black font-black text-[11px] px-3 py-1 rounded-full shadow-neon flex items-center gap-1.5">
-                                    <i class="fa-solid fa-crown"></i> OFFICIAL / PRIORITY
+                            ${video.isPriority ? `
+                                <span class="absolute top-3 left-3 bg-neon text-black font-black text-[11px] px-3 py-1 rounded-full shadow-neon flex items-center gap-1">
+                                    <i class="fa-solid fa-crown"></i> PRIORITY #1
                                 </span>
                             ` : `
                                 <span class="absolute top-3 left-3 bg-black/85 border border-white/15 text-gray-200 font-bold text-[11px] px-2.5 py-1 rounded-full">
-                                    By ${video.ownerName || 'Member'}
+                                    ${video.ownerName || 'Creator'}
                                 </span>
                             `}
 
                             <span class="absolute bottom-3 right-3 bg-black/90 border border-neon/40 text-neon font-mono font-extrabold text-xs px-2.5 py-1 rounded-lg">
-                                <i class="fa-regular fa-clock mr-1"></i>${video.durationMinutes} Min
+                                <i class="fa-regular fa-clock mr-1"></i>${video.durationMinutes} min
                             </span>
 
                             <span class="absolute bottom-3 left-3 bg-shYellow text-black font-black text-xs px-2.5 py-1 rounded-lg shadow-yellow-glow">
-                                Up to +${maxReward} Coins
+                                Up to +${maxCoins} Coins
                             </span>
                         </div>
 
                         <div class="p-5">
-                            <h3 class="font-bold text-white text-sm sm:text-base line-clamp-2 leading-snug mb-2">${video.title}</h3>
-                            
-                            <!-- Mandatory Sinhala Notice on Every Card -->
-                            <p class="text-[11px] text-shYellow/90 bg-yellow-950/30 border border-shYellow/20 rounded-xl px-3 py-2 mb-3 leading-relaxed">
-                                ⚠️ කොයින්ස් ලබා ගැනීමට කරුණාකර මෙම වීඩියෝව හැකි ඉක්මනින් අවසන් වන තුරු නරඹන්න (අතරමගදී නතර කළහොත් කොයින්ස් නොලැබේ)
-                            </p>
+                            <h3 class="font-bold text-white text-sm sm:text-base line-clamp-2 leading-snug mb-2.5">${video.title}</h3>
 
-                            <div class="flex flex-wrap items-center gap-2 text-[11px] text-gray-400">
+                            <!-- Mandatory Notice on Every Video Card -->
+                            <div class="text-[11px] text-shYellow bg-yellow-950/35 border border-shYellow/25 rounded-xl px-3 py-2 mb-3 leading-relaxed">
+                                කොයින්ස් ලබා ගැනීමට කරුණාකර මෙම වීඩියෝව හැකි ඉක්මනින් අවසන් වන තුරු නරඹන්න (අතරමගදී නතර කළහොත් කොයින්ස් නොලැබේ)
+                            </div>
+
+                            <div class="flex flex-wrap items-center gap-2 text-[11px] text-gray-300">
                                 <span class="bg-white/5 px-2.5 py-1 rounded-lg">
                                     <i class="fa-solid fa-hourglass-half text-neon mr-1"></i>
-                                    ${video.durationMinutes > 10 ? 'පළමු විනාඩි 10 අනිවාර්යයි' : 'සම්පූර්ණ වීඩියෝවම නරඹන්න'}
+                                    ${video.durationMinutes > 10 ? 'පළමු විනාඩි 10 අනිවාර්යයි' : 'සම්පූර්ණයෙන්ම නරඹන්න'}
                                 </span>
                                 <span class="bg-white/5 px-2.5 py-1 rounded-lg">
-                                    <i class="fa-solid fa-eye text-neon mr-1"></i>${video.completedCount || 0} Views
+                                    <i class="fa-solid fa-eye text-neon mr-1"></i>${video.completedCount || 0} Completed
                                 </span>
                             </div>
                         </div>
                     </div>
 
                     <div class="px-5 pb-5">
-                        ${isDone ? `
-                            <button disabled class="w-full bg-green-950/60 border border-neon/30 text-neon font-extrabold text-xs sm:text-sm py-3 rounded-2xl flex items-center justify-center gap-2 cursor-default">
+                        ${alreadyWatched ? `
+                            <button disabled class="w-full bg-green-950/60 border border-neon/35 text-neon font-extrabold text-xs sm:text-sm py-3 rounded-2xl flex items-center justify-center gap-2 cursor-default">
                                 <i class="fa-solid fa-circle-check"></i>
-                                <span>නරඹා අවසන් (Coins Claimed)</span>
+                                <span>නරඹා අවසන් (Claimed)</span>
                             </button>
                         ` : `
-                            <button onclick="launchOrganicYouTubeWatch('${video.id}')" class="w-full bg-neon hover:bg-neonMint text-black font-black text-xs sm:text-sm py-3.5 rounded-2xl shadow-neon transition transform active:scale-95 flex items-center justify-center gap-2">
+                            <button onclick="startExternalYouTubeWatch('${video.id}')" class="w-full bg-neon hover:bg-neonMid text-black font-black text-xs sm:text-sm py-3.5 rounded-2xl shadow-neon transition transform active:scale-95 flex items-center justify-center gap-2">
                                 <i class="fa-brands fa-youtube text-lg text-red-600"></i>
-                                <span>Watch on YouTube</span>
+                                <span>YouTube හරහා නරඹන්න</span>
                             </button>
                         `}
                     </div>
@@ -1548,149 +1492,169 @@
             `;
         }
 
-        function renderApplicationUI() {
-            const me = appState.currentUser;
-            const isAdmin = me && me.email === MASTER_ADMIN_EMAIL;
+        function renderAll() {
+            const prof = state.currentUserProfile;
+            const adminActive = isMasterAdmin(prof);
 
-            // Header Auth & Coin Controls
-            if (me) {
+            // Header Auth & Coins
+            if (auth.currentUser && prof) {
                 document.getElementById('loggedOutControls').classList.add('hidden');
                 document.getElementById('loggedInControls').classList.remove('hidden');
                 document.getElementById('loggedInControls').classList.add('flex');
                 document.getElementById('headerCoinBox').classList.remove('hidden');
                 document.getElementById('headerCoinBox').classList.add('flex');
 
-                document.getElementById('userNameText').textContent = me.displayName;
-                document.getElementById('userBadgeText').textContent = isAdmin ? "👑 MASTER ADMIN" : "VERIFIED MEMBER";
-                document.getElementById('headerCoinValue').textContent = isAdmin ? "∞ UNLIMITED" : (me.coins || 0).toLocaleString();
-                if (me.photoURL) document.getElementById('userAvatarImg').src = me.photoURL;
+                document.getElementById('userNameText').textContent = prof.displayName || prof.email;
+                document.getElementById('userRoleBadge').textContent = adminActive ? "👑 MASTER ADMIN" : "MEMBER";
+                document.getElementById('headerCoinValue').textContent = adminActive ? "∞ UNLIMITED" : (prof.coins || 0).toLocaleString();
+                if (prof.photoURL) document.getElementById('userAvatarImg').src = prof.photoURL;
 
-                // Referral Link & Stats
-                const baseUrl = window.location.origin + window.location.pathname;
-                document.getElementById('referralLinkField').value = `${baseUrl}?ref=${me.uid}`;
-                document.getElementById('userReferralCount').textContent = me.referralCount || 0;
-                document.getElementById('userReferralEarnings').textContent = (me.referralEarnings || 0).toLocaleString();
+                // Referral Tab Data
+                const refUrl = `${window.location.origin}${window.location.pathname}?ref=${auth.currentUser.uid}`;
+                document.getElementById('referralLinkField').value = refUrl;
+                document.getElementById('userReferralCodeBadge').textContent = auth.currentUser.uid;
+                document.getElementById('userReferralCount').textContent = prof.referralCount || 0;
+                document.getElementById('userReferralEarnings').textContent = (prof.referralEarnings || 0).toLocaleString();
 
-                // Fraud Banner
-                if (me.isFraudFlagged) {
-                    document.getElementById('fraudFlagBanner').classList.remove('hidden');
+                // Boost Blocked Warning
+                if (prof.boostBlocked && !adminActive) {
+                    document.getElementById('boostBlockedBanner').classList.remove('hidden');
                 } else {
-                    document.getElementById('fraudFlagBanner').classList.add('hidden');
+                    document.getElementById('boostBlockedBanner').classList.add('hidden');
                 }
             } else {
                 document.getElementById('loggedOutControls').classList.remove('hidden');
                 document.getElementById('loggedInControls').classList.add('hidden');
                 document.getElementById('headerCoinBox').classList.add('hidden');
-                document.getElementById('fraudFlagBanner').classList.add('hidden');
+                document.getElementById('boostBlockedBanner').classList.add('hidden');
             }
 
-            // Admin Tab Visibility (Strictly supunsamarakoon78@gmail.com ONLY)
-            const dAdminTab = document.getElementById('desktopAdminTab');
-            const mAdminTab = document.getElementById('mobileAdminTab');
-            if (isAdmin) {
-                dAdminTab.classList.remove('hidden');
-                dAdminTab.classList.add('flex');
-                mAdminTab.classList.remove('hidden');
-                mAdminTab.classList.add('flex');
+            // Admin Tab Visibility (Exclusively supunsamarakoon78@gmail.com)
+            const dAdmin = document.getElementById('desktopAdminTab');
+            const mAdmin = document.getElementById('mobileAdminTab');
+            if (adminActive) {
+                dAdmin.classList.remove('hidden');
+                dAdmin.classList.add('flex');
+                mAdmin.classList.remove('hidden');
+                mAdmin.classList.add('flex');
             } else {
-                dAdminTab.classList.add('hidden');
-                dAdminTab.classList.remove('flex');
-                mAdminTab.classList.add('hidden');
-                mAdminTab.classList.remove('flex');
+                dAdmin.classList.add('hidden');
+                dAdmin.classList.remove('flex');
+                mAdmin.classList.add('hidden');
+                mAdmin.classList.remove('flex');
             }
 
-            // Split Videos: Admin Priority ALWAYS First, then Community Videos
-            const priorityVideos = appState.videos
-                .filter(v => v.isAdminPriority)
+            // Priority Videos FIRST, then Community Videos
+            const priorityList = state.videos
+                .filter((v) => v.isPriority)
                 .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
 
-            const communityVideos = appState.videos
-                .filter(v => !v.isAdminPriority && ((v.completedCount || 0) < (v.targetViews || 9999)))
+            const communityList = state.videos
+                .filter((v) => !v.isPriority && ((v.completedCount || 0) < (v.targetViews || 999999)))
                 .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
 
-            document.getElementById('priorityVideosContainer').innerHTML = priorityVideos.length > 0
-                ? priorityVideos.map(buildVideoCardMarkup).join('')
-                : `<p class="text-sm text-gray-500 col-span-full">දැනට Priority වීඩියෝ නොමැත.</p>`;
+            document.getElementById('priorityVideosContainer').innerHTML = priorityList.length > 0
+                ? priorityList.map(buildVideoCard).join('')
+                : `<div class="col-span-full glass-panel rounded-2xl p-6 text-center text-xs sm:text-sm text-gray-400">
+                    දැනට Priority වීඩියෝ එක් කර නොමැත. Master Admin (<code>supunsamarakoon78@gmail.com</code>) හරහා Priority වීඩියෝ එක් කළ හැක.
+                   </div>`;
 
-            document.getElementById('communityVideosCounter').textContent = `${communityVideos.length} Videos`;
-            document.getElementById('communityVideosContainer').innerHTML = communityVideos.length > 0
-                ? communityVideos.map(buildVideoCardMarkup).join('')
-                : `<p class="text-sm text-gray-500 col-span-full">දැනට සාමාජික වීඩියෝ නොමැත. ඔබේ වීඩියෝව පළමුව Boost කරන්න!</p>`;
+            document.getElementById('communityVideosCounter').textContent = `${communityList.length} Videos`;
+            document.getElementById('communityVideosContainer').innerHTML = communityList.length > 0
+                ? communityList.map(buildVideoCard).join('')
+                : `<div class="col-span-full glass-panel rounded-2xl p-6 text-center text-xs sm:text-sm text-gray-400">
+                    දැනට සාමාජික වීඩියෝ නොමැත. "වීඩියෝ Boost කරන්න" හරහා ඔබේ වීඩියෝව පළමුව එක් කරන්න!
+                   </div>`;
 
-            // Leaderboard Rendering
-            const sortedUsers = [...appState.allUsers]
-                .filter(u => u.email !== MASTER_ADMIN_EMAIL)
+            // Top Earners Leaderboard
+            const rankedUsers = [...state.users]
+                .filter((u) => (u.email || "").toLowerCase() !== MASTER_ADMIN_EMAIL.toLowerCase())
                 .sort((a, b) => (b.coins || 0) - (a.coins || 0))
-                .slice(0, 15);
-            document.getElementById('totalPlatformUsersBadge').textContent = `${appState.allUsers.length} Members`;
-            document.getElementById('leaderboardListContainer').innerHTML = sortedUsers.length > 0
-                ? sortedUsers.map((u, i) => `
-                    <div class="bg-black/80 border border-cardBorder rounded-2xl p-3.5 flex items-center justify-between">
+                .slice(0, 20);
+
+            document.getElementById('totalMembersCount').textContent = `${state.users.length} Users`;
+            document.getElementById('leaderboardList').innerHTML = rankedUsers.length > 0
+                ? rankedUsers.map((u, idx) => `
+                    <div class="bg-black/80 border border-lineGreen rounded-2xl p-3.5 flex items-center justify-between">
                         <div class="flex items-center gap-3">
-                            <span class="w-7 h-7 rounded-full ${i === 0 ? 'bg-shYellow text-black' : 'bg-white/10 text-white'} font-black text-xs flex items-center justify-center">
-                                #${i + 1}
+                            <span class="w-7 h-7 rounded-full ${idx === 0 ? 'bg-shYellow text-black' : 'bg-white/10 text-white'} font-black text-xs flex items-center justify-center">
+                                #${idx + 1}
                             </span>
                             <div>
                                 <div class="text-xs sm:text-sm font-bold text-white">${u.displayName || 'Member'}</div>
-                                <div class="text-[11px] text-gray-400">Videos Watched: ${(u.completedVideos || []).length} • Referrals: ${u.referralCount || 0}</div>
+                                <div class="text-[11px] text-gray-400">Watched: ${(u.completedVideos || []).length} • Referrals: ${u.referralCount || 0}</div>
                             </div>
                         </div>
                         <div class="text-sm font-black text-neon">${(u.coins || 0).toLocaleString()} Coins</div>
                     </div>
                 `).join('')
-                : `<p class="text-xs text-gray-500 text-center py-4">පළමු සාමාජිකයා ලෙස ඔබේ නම මෙහි සටහන් කරන්න!</p>`;
+                : `<p class="text-xs text-gray-500 text-center py-4">තවමත් Leaderboard දත්ත නොමැත.</p>`;
 
-            // Admin Panel Lists Rendering
-            if (isAdmin) {
-                document.getElementById('adminVideosCountBadge').textContent = `${appState.videos.length} Videos`;
-                document.getElementById('adminVideosList').innerHTML = appState.videos.map(v => `
-                    <div class="bg-black border ${v.isAdminPriority ? 'border-neon/60' : 'border-cardBorder'} rounded-2xl p-3 flex items-center justify-between gap-3">
+            // Master Admin Panel Lists & Stats
+            if (adminActive) {
+                document.getElementById('statTotalUsers').textContent = state.users.length;
+                document.getElementById('statTotalVideos').textContent = state.videos.length;
+                document.getElementById('statPriorityVideos').textContent = priorityList.length;
+                document.getElementById('statFraudUsers').textContent = state.users.filter((u) => u.boostBlocked).length;
+
+                document.getElementById('adminVideosBadge').textContent = `${state.videos.length} Videos`;
+                document.getElementById('adminVideosList').innerHTML = state.videos.map((v) => `
+                    <div class="bg-black border ${v.isPriority ? 'border-neon/60' : 'border-lineGreen'} rounded-2xl p-3 flex items-center justify-between gap-3">
                         <div class="min-w-0">
                             <div class="flex items-center gap-2">
-                                ${v.isAdminPriority ? '<span class="text-[10px] bg-neon text-black font-black px-2 py-0.5 rounded">PRIORITY</span>' : ''}
+                                ${v.isPriority ? '<span class="text-[10px] bg-neon text-black font-black px-2 py-0.5 rounded">PRIORITY</span>' : '<span class="text-[10px] bg-white/10 text-gray-300 font-bold px-2 py-0.5 rounded">USER</span>'}
                                 <span class="text-xs font-bold text-white truncate">${v.title}</span>
                             </div>
-                            <div class="text-[11px] text-gray-400 mt-0.5">${v.ownerEmail} • ${v.durationMinutes} min • Views: ${v.completedCount || 0}/${v.targetViews}</div>
+                            <div class="text-[11px] text-gray-400 mt-0.5">${v.ownerEmail || 'Member'} • ${v.durationMinutes} min • Views: ${v.completedCount || 0}/${v.targetViews || '∞'}</div>
                         </div>
-                        <button onclick="adminRemoveVideo('${v.id}')" class="bg-red-950 hover:bg-red-600 text-red-300 hover:text-white p-2 rounded-xl text-xs transition shrink-0">
-                            <i class="fa-solid fa-trash"></i>
-                        </button>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button onclick="adminTogglePriority('${v.id}', ${Boolean(v.isPriority)})" title="Toggle Priority" class="bg-white/10 hover:bg-neon hover:text-black text-neon p-2 rounded-xl text-xs transition">
+                                <i class="fa-solid fa-crown"></i>
+                            </button>
+                            <button onclick="adminDeleteVideo('${v.id}')" title="Delete Video" class="bg-red-950 hover:bg-red-600 text-red-300 hover:text-white p-2 rounded-xl text-xs transition">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </div>
                     </div>
                 `).join('');
 
-                document.getElementById('adminUsersCountBadge').textContent = `${appState.allUsers.length} Users`;
-                document.getElementById('adminUsersList').innerHTML = appState.allUsers.map(u => `
-                    <div class="bg-black border ${u.isFraudFlagged ? 'border-red-500' : 'border-cardBorder'} rounded-2xl p-3 space-y-2">
-                        <div class="flex items-center justify-between gap-2">
-                            <div class="min-w-0">
-                                <div class="text-xs font-bold text-white truncate">${u.email}</div>
-                                <div class="text-[11px] text-gray-400">
-                                    Coins: <span class="text-neon font-black">${(u.coins || 0).toLocaleString()}</span> • Refs: ${u.referralCount || 0}
-                                    ${u.isFraudFlagged ? '<span class="text-red-400 font-black ml-1">[FRAUD]</span>' : ''}
-                                    ${u.isBanned ? '<span class="text-red-500 font-black ml-1">[BANNED]</span>' : ''}
+                document.getElementById('adminUsersBadge').textContent = `${state.users.length} Users`;
+                document.getElementById('adminUsersList').innerHTML = state.users.map((u) => {
+                    const targetIsAdmin = (u.email || "").toLowerCase() === MASTER_ADMIN_EMAIL.toLowerCase();
+                    return `
+                        <div class="bg-black border ${u.boostBlocked ? 'border-red-500' : 'border-lineGreen'} rounded-2xl p-3 space-y-2">
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="min-w-0">
+                                    <div class="text-xs font-bold text-white truncate">${u.email || u.uid}</div>
+                                    <div class="text-[11px] text-gray-400">
+                                        Coins: <span class="text-neon font-black">${(u.coins || 0).toLocaleString()}</span> • Refs: ${u.referralCount || 0}
+                                        ${u.boostBlocked ? '<span class="text-red-400 font-black ml-1">[BOOST BLOCKED]</span>' : ''}
+                                        ${u.banned ? '<span class="text-red-500 font-black ml-1">[BANNED]</span>' : ''}
+                                    </div>
                                 </div>
+                                ${targetIsAdmin ? '<span class="text-[10px] bg-shYellow text-black font-black px-2 py-0.5 rounded">MASTER</span>' : ''}
                             </div>
-                            ${u.email === MASTER_ADMIN_EMAIL ? '<span class="text-[10px] bg-shYellow text-black font-black px-2 py-0.5 rounded">ADMIN</span>' : ''}
+                            ${!targetIsAdmin ? `
+                                <div class="flex flex-wrap items-center gap-1.5 pt-1 border-t border-white/5">
+                                    <button onclick="adminChangeCoins('${u.uid}', 100)" class="px-2 py-1 rounded-lg text-[10px] font-bold bg-neon/20 text-neon hover:bg-neon hover:text-black">+100 Coins</button>
+                                    <button onclick="adminChangeCoins('${u.uid}', -100)" class="px-2 py-1 rounded-lg text-[10px] font-bold bg-white/10 text-gray-300 hover:bg-white/20">-100 Coins</button>
+                                    <button onclick="adminClearFraudFlag('${u.uid}', ${Boolean(u.boostBlocked)})" class="px-2 py-1 rounded-lg text-[10px] font-bold ${u.boostBlocked ? 'bg-shYellow text-black' : 'bg-white/10 text-gray-300'}">
+                                        ${u.boostBlocked ? 'Unblock Boost' : 'Block Boost'}
+                                    </button>
+                                    <button onclick="adminToggleBanUser('${u.uid}', ${Boolean(u.banned)})" class="px-2 py-1 rounded-lg text-[10px] font-bold ${u.banned ? 'bg-green-600 text-white' : 'bg-red-600 text-white'}">
+                                        ${u.banned ? 'Unban' : 'Ban'}
+                                    </button>
+                                </div>
+                            ` : ''}
                         </div>
-                        ${u.email !== MASTER_ADMIN_EMAIL ? `
-                            <div class="flex flex-wrap items-center gap-1.5 pt-1 border-t border-white/5">
-                                <button onclick="adminAdjustUserCoins('${u.uid}', 100)" class="px-2 py-1 rounded-lg text-[10px] font-bold bg-neon/20 text-neon hover:bg-neon hover:text-black">+100 Coins</button>
-                                <button onclick="adminAdjustUserCoins('${u.uid}', -100)" class="px-2 py-1 rounded-lg text-[10px] font-bold bg-white/10 text-gray-300 hover:bg-white/20">-100 Coins</button>
-                                <button onclick="adminToggleFraud('${u.uid}', ${!!u.isFraudFlagged})" class="px-2 py-1 rounded-lg text-[10px] font-bold ${u.isFraudFlagged ? 'bg-shYellow text-black' : 'bg-white/10 text-gray-300'}">
-                                    ${u.isFraudFlagged ? 'Reset Fraud' : 'Flag Fraud'}
-                                </button>
-                                <button onclick="adminToggleBan('${u.uid}', ${!!u.isBanned})" class="px-2 py-1 rounded-lg text-[10px] font-bold ${u.isBanned ? 'bg-green-600 text-white' : 'bg-red-600 text-white'}">
-                                    ${u.isBanned ? 'Unban' : 'Ban'}
-                                </button>
-                            </div>
-                        ` : ''}
-                    </div>
-                `).join('');
+                    `;
+                }).join('');
             }
+
+            recalculateBoostCost();
         }
 
-        // Start App
-        window.addEventListener('DOMContentLoaded', bootstrapApplication);
+        window.addEventListener('DOMContentLoaded', initApp);
     </script>
 </body>
 </html>
